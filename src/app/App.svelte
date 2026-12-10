@@ -1,7 +1,7 @@
 <script lang="ts">
   // Page d'aperçu provisoire (étapes 10 et 11) : essayer les composants avant les vrais écrans.
   // Elle sera remplacée par les vrais écrans à l'étape 12.
-  import type { CompanionMood, Energy } from '../core/models';
+  import type { CompanionId, CompanionMood, Energy } from '../core/models';
   import { t } from '../i18n';
   import { COMPANIONS, MOODS } from '../ui/assets';
   import Companion from '../ui/companion/Companion.svelte';
@@ -14,6 +14,7 @@
   import QuestMeta from '../ui/components/QuestMeta.svelte';
 
   let xpTotal = $state(4750);
+  let companion = $state<CompanionId>('racoon');
   let mood = $state<CompanionMood>('focused');
   let energy = $state<Energy>('normal');
   let bubbleDown = $state<string | null>(null);
@@ -22,7 +23,7 @@
 </script>
 
 <main>
-  <Header companion="racoon" {mood} {xpTotal} onDrawer={() => {}} />
+  <Header {companion} {mood} {xpTotal} onDrawer={() => {}} />
   <Bubble text={bubbleUp} tail="up" duration={0} onDismiss={() => (bubbleUp = null)} />
 
   <h1>{t.preview.title}</h1>
@@ -69,17 +70,17 @@
 
   <Card>
     <h2>{t.preview.companions}</h2>
-    {#each COMPANIONS as companion (companion)}
+    {#each COMPANIONS as c (c)}
       <div class="row">
         {#each MOODS as m (m)}
-          <button class="mood" type="button" onclick={() => (mood = m)} aria-label={m}>
-            <Companion {companion} mood={m} size="header" decorative />
+          <button class="mood" type="button" onclick={() => { companion = c; mood = m; }} aria-label={`${t.companions.name[c]} ${m}`}>
+            <Companion companion={c} mood={m} size="header" decorative />
           </button>
         {/each}
       </div>
     {/each}
     <div class="center">
-      <Companion companion="racoon" {mood} size="card" />
+      <Companion {companion} {mood} size="card" />
     </div>
   </Card>
 
