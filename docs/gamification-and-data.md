@@ -42,7 +42,8 @@ Exemple : une quête de 5 étapes rapporte 5 × 25 + 100 = **225 XP**, soit envi
 
 Règles :
 - Une quête `active` ne s'archive pas directement : on la range ou on la met de côté d'abord (décision validée).
-- On passe en `done` uniquement en validant la dernière micro-étape, ou par « Terminer cette quête » pour une quête sans micro-étapes.
+- On passe en `done` uniquement en validant la dernière micro-étape, ou par « Terminer cette quête » (+100 XP) pour une quête sans micro-étape **restante** : quête sans étapes, ou dont l'étape restante a été supprimée en la modifiant (proposition, à confirmer).
+- On ne modifie qu'une quête `active`, `reserve` ou `aside`.
 - **Une seule quête `active`** à la fois. En activer une autre renvoie l'ancienne en `reserve`, **sans perdre les micro-étapes déjà faites**.
 - **Refaire une quête terminée** (`done` → `reserve`) : ses micro-étapes repartent à zéro (`doneAt` vidé, `completedAt` vidé) et elle rapporte de nouveau de l'XP normalement. Les événements passés restent dans le journal. (Décision validée.)
 - **Pas de décochage** : une micro-étape validée ne peut pas être décochée.

@@ -122,9 +122,12 @@ export function applyStepValidation(
   });
 }
 
-/** « Terminer cette quête » pour une quête active sans micro-étapes. */
+/**
+ * « Terminer cette quête » pour une quête active sans micro-étape restante :
+ * une quête sans étapes, ou dont l'étape restante a été supprimée en la modifiant.
+ */
 export function finishQuestWithoutSteps(quest: Quest, now: Date): Result<Quest, QuestRefusal> {
   if (quest.status !== 'active') return refuse('quest_not_active');
-  if (quest.steps.length > 0) return refuse('quest_has_steps');
+  if (remainingSteps(quest) > 0) return refuse('quest_has_steps');
   return ok({ ...quest, status: 'done', completedAt: now.toISOString() });
 }

@@ -199,7 +199,12 @@ describe('quête sans micro-étapes', () => {
     expect(q.completedAt).toBe(NOW.toISOString());
   });
 
-  it('refusé si la quête a des étapes ou n’est pas active', () => {
+  it('s’applique aussi quand toutes les étapes restantes sont faites (étape supprimée en modifiant)', () => {
+    const q = unwrap(finishQuestWithoutSteps(quest('a', 'active', 2, 2), NOW));
+    expect(q.status).toBe('done');
+  });
+
+  it('refusé s’il reste des étapes ou si la quête n’est pas active', () => {
     expect(finishQuestWithoutSteps(quest('a', 'active'), NOW)).toEqual({
       ok: false,
       reason: 'quest_has_steps',
