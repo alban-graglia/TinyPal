@@ -188,7 +188,7 @@ Tous les écrans partagent trois zones.
 - Import : le fichier est vérifié **avant** la question ; un fichier abîmé affiche directement « Ce fichier ne ressemble pas à une sauvegarde TinyPal. Rien n'a été modifié. »
 - Import et remise à zéro : le bouton principal est toujours celui qui garde les données (« Garder mes données », « Non, garder »).
 - Après « Tout remettre à zéro » : retour à l'accueil de première ouverture (01).
-- Numéro de version : celui de `package.json` (0.1.0 pour la V0).
+- Numéro de version : lu directement dans `package.json` (0.1.0 pour la V0), sans réglage Vite (qui demandait de relancer le serveur).
 
 ---
 

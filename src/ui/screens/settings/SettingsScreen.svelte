@@ -3,6 +3,7 @@
   import { go, goBack, nav } from '../../../app/navigation.svelte';
   import { store } from '../../../app/store.svelte';
   import { showToast } from '../../../app/toast.svelte';
+  import { APP_VERSION } from '../../../app/version';
   import type { CompanionId, ReducedMotion } from '../../../core/models';
   import { t } from '../../../i18n';
   import { downloadTextFile, readTextFile } from '../../../services/files';
@@ -147,7 +148,7 @@
 
     <Card>
       <h2>{t.settings.about}</h2>
-      <p class="sub">{t.settings.version(__APP_VERSION__)}</p>
+      <p class="sub">{t.settings.version(APP_VERSION)}</p>
       <p class="sub">{t.settings.underConstruction}</p>
     </Card>
 
