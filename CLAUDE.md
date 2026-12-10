@@ -31,7 +31,7 @@ Application du quotidien pensée dès le départ pour les personnes avec un TDAH
   - Si un outil ne marche pas avec Bun, le signaler avant de contourner.
 - **TypeScript reste en version 6** : `svelte-check` ne fonctionne pas avec TypeScript 7 (constaté à l'étape 0, sans lien avec Bun).
 - Stockage local : **IndexedDB via Dexie** (jamais localStorage pour les données)
-- PWA : **vite-plugin-pwa** (hors-ligne, installable, mises à jour automatiques)
+- PWA : **vite-plugin-pwa** (hors-ligne, installable, mises à jour automatiques). Installé à l'étape 19, réglé dans `vite.config.ts`, enregistré par `src/services/pwa.ts`. Pas de service worker pendant `bun run dev` : tester le hors-ligne avec `bun run build` puis `bun run preview`.
 - Sons : **Web Audio API**. Haptique : **Vibration API** (Android Chrome)
 - Animations : CSS + canvas léger (confettis, étincelles), pas de grosse librairie
 - Tests : **Vitest** (surtout le moteur de gamification)
@@ -108,7 +108,9 @@ tinypal/
 
 Logo, 3 icônes d'énergie, 2 bulles, 3 compagnons (`racoon`, `otter`, `red-panda`) en 5 états chacun (`neutral`, `happy`, `focused`, `tired`, `celebrate`), 200 × 200, `viewBox="0 0 200 200"`, palettes, polices, et les écrans en PNG. Les maquettes sont **uniquement en thème sombre**.
 
-Pas encore fournis : sons, `components.png`, `logo-maskable-512.png`, écrans 05, 07, 08 (spécifiés par écrit dans `docs/screens.md`). Tant que les sons n'existent pas, prévoir l'interface audio avec des sons synthétisés (Web Audio) facilement remplaçables par des fichiers.
+Pas encore fournis : sons, `components.png`, écrans 05, 07, 08 (spécifiés par écrit dans `docs/screens.md`). Les sons sont synthétisés (Web Audio, `src/services/sounds.ts`) et remplaçables par des fichiers.
+
+`logo-maskable-512.png` a été fabriqué à l'étape 19 à partir de `docs/reference/logo-maskable.svg` (logo à 72 % sur fond `bg.main`), converti une seule fois avec `bunx @resvg/resvg-js-cli --fit-width 512` (outil non ajouté au projet). Si le logo change, refaire la même conversion.
 
 ## Périmètre de la V0
 
