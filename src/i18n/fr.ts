@@ -22,6 +22,7 @@ export const fr = {
     xpRatio: (inLevel: number, perLevel: number) => `${inLevel}/${perLevel} XP`,
     drawer: 'Tiroir',
     companionAlt: 'Ton compagnon',
+    openSettings: 'Ton compagnon : ouvrir les réglages',
   },
 
   bottomBar: {
@@ -62,7 +63,8 @@ export const fr = {
     pick: 'Piocher une quête',
     create: 'Créer une nouvelle quête',
     emptyReserveSubtitle: 'Ta réserve est vide, c’est le moment d’en créer une.',
-    emptyReserveCreate: 'Créer ma première quête de la journée',
+    /** Réserve vide : un seul bouton (décision validée). */
+    emptyReserveCreate: 'Créer une quête',
   },
 
   // 03 · quête active
@@ -190,19 +192,28 @@ export const fr = {
     resetCancel: 'Non, garder',
   },
 
-  /** Page d'aperçu provisoire des étapes 10 et 11 (supprimée à l'étape 12). */
-  preview: {
-    title: 'Aperçu des composants',
-    buttons: 'Boutons',
-    disabled: 'Désactivé',
-    xp: 'Barre d’XP (essaie les boutons)',
-    addXp: (n: number) => `+${n} XP`,
-    bubble: 'Bulle',
-    showBubbleDown: 'Bulle queue en bas',
-    showBubbleUp: 'Bulle queue en haut',
-    energies: 'Énergies',
-    companions: 'Compagnons',
-    bottomBar: 'Barre du bas (touche pour changer)',
+  /** Écrans pas encore construits (remplacés au fil des étapes 13 à 17). */
+  comingSoon: {
+    title: {
+      pick: 'Piocher une quête',
+      editor: 'Créer une quête',
+      brainDump: 'Vide-cerveau',
+      drawer: 'Tiroir',
+      settings: 'Réglages',
+    },
+    text: 'Cet écran arrive bientôt.',
+  },
+
+  /** Outils de développement, visibles seulement avec « bun run dev ». */
+  dev: {
+    seed: 'Ajouter 3 quêtes d’exemple',
+    seedStart: 'Ajouter une quête d’exemple et la commencer',
+    seedDone: 'Quêtes d’exemple ajoutées.',
+    samples: [
+      { title: 'Ranger mon bureau', energy: 'low', durationMin: 10, steps: ['Vider la tasse', 'Ranger les stylos', 'Passer un coup de chiffon'] },
+      { title: 'Appeler le dentiste', energy: 'normal', durationMin: 5, steps: [] },
+      { title: 'Préparer la lessive', energy: 'high', durationMin: 25, steps: ['Trier le linge', 'Lancer la machine'] },
+    ],
   },
 } as const;
 

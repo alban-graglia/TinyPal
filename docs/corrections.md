@@ -66,8 +66,8 @@ Retours issus de la lecture du zip `tinypal-assets-v0`. L'utilisateur ne les ref
 ## 6. Décisions à confirmer par l'utilisateur plus tard
 
 - ~~Niveau 0 ou niveau 1 au départ~~ → **niveau 0** (décidé).
-- Titre de l'écran 02 : « On commence ? » ou « Qu'est-ce qu'on fait maintenant ? ».
-- Où se trouve l'accès aux réglages.
+- ~~Titre de l'écran 02~~ → « Qu'est-ce qu'on fait maintenant ? » (décidé).
+- ~~Accès aux réglages~~ → en touchant le compagnon de l'en-tête (décidé).
 - Noms affichés des compagnons.
-- Ligne facultative « Déjà N quêtes aujourd'hui » sur l'écran 04.
+- ~~Ligne « Déjà N quêtes aujourd'hui »~~ → affichée à partir de 2 (décidé).
 - Rayons d'arrondi et tailles de texte estimés (voir `design-tokens.md`).

@@ -35,14 +35,14 @@ Tous les écrans partagent trois zones.
 
 - **Intention** : aucune quête active. Inviter doucement à en piocher une, sans pression.
 - **Compagnon** : `neutral`.
-- **Titre** : « Qu'est-ce qu'on fait maintenant ? » (la maquette garde « On commence ? », au choix de l'utilisateur)
+- **Titre** : « Qu'est-ce qu'on fait maintenant ? » (décision validée)
 - **Sous-titre** (remplace le lorem ipsum) : « Pioche une quête selon ton énergie, ou crée-en une nouvelle. »
 - **Bulle** (variante 02a-chat, remplace le lorem ipsum), une phrase au hasard parmi :
   - « Un petit pas suffit pour démarrer. »
   - « Quand tu veux, je suis là. » (version neutre, décision validée)
   - « On y va à ton rythme. »
 - **Boutons** : « Piocher une quête » (principal) → écran 06 ; « Créer une nouvelle quête » (secondaire) → écran 07.
-- **Cas réserve vide** : le bouton « Piocher une quête » est remplacé par « Créer ma première quête de la journée », et le sous-titre devient « Ta réserve est vide, c'est le moment d'en créer une. »
+- **Cas réserve vide** : un seul bouton « Créer une quête » (décision validée : pas de doublon, pas de « de la journée »), et le sous-titre devient « Ta réserve est vide, c'est le moment d'en créer une. »
 
 ## 03 · home-quest-active [maquette]
 
@@ -66,7 +66,7 @@ Tous les écrans partagent trois zones.
 - **Compagnon** : `celebrate`, dans la carte et dans l'en-tête.
 - **Titre** : « Quête terminée »
 - **Sous-titre** : « Félicitations, tu viens de terminer une quête ! » puis la ligne du **total gagné avec la dernière validation** : `+125 XP` (dernière étape + bonus de quête), `+150 XP` si la dernière étape était un coup critique, `+100 XP` pour une quête sans micro-étapes.
-- **Option** (à valider) : petite ligne « Déjà 2 quêtes aujourd'hui », jamais de message quand le compteur est à zéro.
+- **Compteur du jour** (décision validée) : petite ligne « Déjà N quêtes aujourd'hui », affichée seulement à partir de la 2e quête du jour.
 - **Boutons** : « Piocher une nouvelle quête » (principal) → 06 ; « Créer une nouvelle quête » (secondaire) → 07.
 - **Animation** : la barre d'XP **monte** du même total (+125, +150 ou +100 ; la maquette ne le montre pas). Confettis légers, son `quest-complete`, vibration `celebrate`. Si le niveau augmente : la bulle indique « Niveau 5 atteint ! » et l'animation de barre passe par 100 % puis repart.
 - Au tap sur un bouton ou après environ 8 secondes sans action, l'écran revient à l'état 02.
@@ -154,7 +154,7 @@ Tous les écrans partagent trois zones.
 
 ## 09 · settings (réglages) [maquette partielle + proposé]
 
-- **Accès** : depuis le tiroir ou un petit bouton en haut de l'accueil (au choix de l'utilisateur, à valider). Bouton retour en haut à gauche.
+- **Accès** : en touchant le compagnon de l'en-tête, en haut à gauche, depuis n'importe quel écran (décision validée). Bouton retour en haut à gauche.
 
 ### 09a · réglages (maquette : compagnon seulement)
 - En haut : compagnon actuel en grand, bouton secondaire « Changer de compagnon ».
