@@ -123,6 +123,9 @@ export const fr = {
     energyLabel: 'Énergie',
     durationLabel: 'Durée',
     noDuration: 'Pas de durée',
+    durationChip: (min: DurationMin) => `${min} min`,
+    lessOptions: 'Moins d’options',
+    stepPlaceholder: (n: number) => `Micro-étape ${n}`,
     stepsLabel: 'Micro-étapes',
     addStep: '+ Ajouter une micro-étape',
     removeStep: 'Retirer cette micro-étape',
@@ -195,7 +198,6 @@ export const fr = {
   /** Écrans pas encore construits (remplacés au fil des étapes 13 à 17). */
   comingSoon: {
     title: {
-      editor: 'Créer une quête',
       brainDump: 'Vide-cerveau',
       drawer: 'Tiroir',
       settings: 'Réglages',

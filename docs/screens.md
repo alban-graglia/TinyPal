@@ -124,10 +124,10 @@ Tous les écrans partagent trois zones.
 ### Mode complet (après « Plus d'options »)
 - **Énergie** : trois pastilles, `Mode normal` sélectionné par défaut.
 - **Durée** : puces « 5 min », « 10 min », « 25 min », « Pas de durée » (par défaut).
-- **Micro-étapes** : liste de champs courts, bouton « + Ajouter une micro-étape ». Chaque étape peut être supprimée. Recommandation affichée une fois : « Des étapes toutes petites, c'est le secret. » Maximum 10 étapes en V0.
+- **Micro-étapes** : liste de champs courts, bouton « + Ajouter une micro-étape ». Chaque étape peut être supprimée. Recommandation affichée **une seule fois pour toujours** (réglage invisible `stepsTipSeen`, décision validée) : « Des étapes toutes petites, c'est le secret. » Maximum 10 étapes en V0.
 - **Transformation d'un vide-cerveau** : le titre est prérempli avec le texte de l'idée, et le titre de l'écran devient « Transformer en quête ».
 - **Après la création** : « Commencer maintenant » → écran 03 ; « Mettre en réserve » → retour à l'écran précédent avec un toast « Rangée en réserve ».
-- Le bouton de retour ne perd jamais ce qui a été tapé sans demander : « Garder cette quête en brouillon ? » (oui par défaut).
+- Le bouton de retour (et tout changement d'écran) ne perd jamais ce qui a été tapé sans demander : « Garder cette quête en brouillon ? » (oui par défaut). **Oui = la quête est rangée en réserve** (décision validée, pas de brouillon séparé) ; sans titre, on reste dans l'éditeur pour le compléter. Non = on part sans rien garder.
 
 ## 08 · drawer (tiroir) [proposé]
 

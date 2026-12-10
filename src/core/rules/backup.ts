@@ -242,6 +242,7 @@ function parseSettings(v: unknown): Settings | null {
     hapticsOn: pick('hapticsOn', isBool),
     reducedMotion: pick('reducedMotion', isReducedMotion),
     onboardingDone: pick('onboardingDone', isBool),
+    stepsTipSeen: pick('stepsTipSeen', isBool),
   };
   return Object.values(settings).some((x) => x === null) ? null : (settings as Settings);
 }

@@ -2,6 +2,7 @@
   // Point d'entrée de l'interface : charge les données, puis affiche l'écran courant.
   import Toast from '../ui/components/Toast.svelte';
   import HomeScreen from '../ui/screens/home/HomeScreen.svelte';
+  import EditorScreen from '../ui/screens/editor/EditorScreen.svelte';
   import PickScreen from '../ui/screens/pick/PickScreen.svelte';
   import ComingSoonScreen from '../ui/screens/placeholder/ComingSoonScreen.svelte';
   import { nav } from './navigation.svelte';
@@ -14,6 +15,8 @@
 {#if store.ready}
   {#if nav.screen === 'home'}
     <HomeScreen />
+  {:else if nav.screen === 'editor'}
+    <EditorScreen />
   {:else if nav.screen === 'pick'}
     <PickScreen />
   {:else}

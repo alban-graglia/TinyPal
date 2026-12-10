@@ -10,6 +10,7 @@ describe('réglages par défaut', () => {
       hapticsOn: true,
       reducedMotion: 'auto',
       onboardingDone: false,
+      stepsTipSeen: false,
     });
   });
 

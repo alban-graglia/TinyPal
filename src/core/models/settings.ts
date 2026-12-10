@@ -21,6 +21,8 @@ export interface Settings {
   reducedMotion: ReducedMotion;
   /** L'écran de bienvenue a déjà été passé ou non. */
   onboardingDone: boolean;
+  /** Le conseil « Des étapes toutes petites, c'est le secret. » a déjà été affiché (une seule fois pour toujours). */
+  stepsTipSeen: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
@@ -30,4 +32,5 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   hapticsOn: true,
   reducedMotion: 'auto',
   onboardingDone: false,
+  stepsTipSeen: false,
 });

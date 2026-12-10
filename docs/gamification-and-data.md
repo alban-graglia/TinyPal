@@ -128,6 +128,7 @@ Les dates sont stockées en texte ISO (`2026-12-10T16:35:00.000Z`) et une valeur
 | `hapticsOn` | `true` |
 | `reducedMotion` | `auto` (suit le téléphone) ; autres valeurs : `on` (toujours réduites), `off` (jamais) |
 | `onboardingDone` | `false` |
+| `stepsTipSeen` | `false` (conseil des micro-étapes déjà affiché, une seule fois pour toujours) |
 
 ## Sauvegarde
 
