@@ -6,10 +6,12 @@
 import { questsDoneToday, type Rng } from '../core/gamification';
 import {
   DEFAULT_SETTINGS,
+  type BrainDump,
   type CompanionId,
   type Energy,
   type GameEvent,
   type Quest,
+  type QuestStatus,
   type Settings,
 } from '../core/models';
 import { drawQuest, type DrawResult, type Result } from '../core/rules';
@@ -17,6 +19,7 @@ import {
   createActions,
   type Actions,
   type QuestActionRefusal,
+  type QuestChanges,
   type QuestInput,
   type StepValidationOutcome,
   type XpGain,
@@ -31,6 +34,7 @@ export class AppStore {
 
   ready = $state(false);
   quests = $state<Quest[]>([]);
+  brainDumps = $state<BrainDump[]>([]);
   events = $state<GameEvent[]>([]);
   xpTotal = $state(0);
   settings = $state<Settings>({ ...DEFAULT_SETTINGS });
@@ -58,13 +62,15 @@ export class AppStore {
 
   /** Lit toute la base (au démarrage et après chaque action). */
   async refresh(): Promise<void> {
-    const [quests, events, progress, settings] = await Promise.all([
+    const [quests, brainDumps, events, progress, settings] = await Promise.all([
       this.repos.quests.getAll(),
+      this.repos.brainDumps.getAll(),
       this.repos.events.getAll(),
       this.repos.progress.get(),
       this.repos.settings.get(),
     ]);
     this.quests = quests;
+    this.brainDumps = brainDumps;
     this.events = events;
     this.xpTotal = progress.xpTotal;
     this.settings = settings;
@@ -128,6 +134,39 @@ export class AppStore {
 
   startQuest(questId: string) {
     return this.run(() => this.actions.startQuest(questId));
+  }
+
+  // --- Tiroir : quêtes -----------------------------------------------------
+
+  setQuestStatus(questId: string, to: Exclude<QuestStatus, 'active' | 'done'>) {
+    return this.run(() => this.actions.setQuestStatus(questId, to));
+  }
+
+  /** « Annuler » après un archivage : la quête revient exactement comme avant. */
+  undoArchiveQuest(before: Quest) {
+    return this.run(() => this.actions.undoArchiveQuest(before));
+  }
+
+  updateQuest(questId: string, changes: QuestChanges) {
+    return this.run(() => this.actions.updateQuest(questId, changes));
+  }
+
+  deleteQuestForGood(questId: string) {
+    return this.run(() => this.actions.deleteQuestForGood(questId));
+  }
+
+  // --- Tiroir : idées ------------------------------------------------------
+
+  updateIdeaText(ideaId: string, text: string) {
+    return this.run(() => this.actions.updateIdeaText(ideaId, text));
+  }
+
+  setIdeaArchived(ideaId: string, archived: boolean) {
+    return this.run(() => this.actions.setIdeaArchived(ideaId, archived));
+  }
+
+  deleteIdeaForGood(ideaId: string) {
+    return this.run(() => this.actions.deleteIdeaForGood(ideaId));
   }
 
   async updateSettings(changes: Partial<Settings>): Promise<void> {

@@ -127,4 +127,27 @@ describe('état de l’appli', () => {
     expect(store.quests[0]?.status).toBe('aside');
     expect(store.reserveCount).toBe(0);
   });
+
+  it('tiroir : les idées notées sont lues, archivées puis ressorties', async () => {
+    const store = newStore();
+    await store.refresh();
+    await store.captureIdea('Acheter du pain');
+    expect(store.brainDumps.map((i) => i.text)).toEqual(['Acheter du pain']);
+    const id = store.brainDumps[0]!.id;
+    await store.setIdeaArchived(id, true);
+    expect(store.brainDumps[0]?.state).toBe('archived');
+    await store.setIdeaArchived(id, false);
+    expect(store.brainDumps[0]?.state).toBe('inbox');
+  });
+
+  it('tiroir : archiver puis « Annuler » remet la quête comme avant', async () => {
+    const store = newStore();
+    await store.refresh();
+    await store.createQuest({ title: 'Q' }, false);
+    const before = store.quests[0]!;
+    await store.setQuestStatus(before.id, 'archived');
+    expect(store.quests[0]?.status).toBe('archived');
+    await store.undoArchiveQuest(before);
+    expect(store.quests[0]).toEqual(before);
+  });
 });

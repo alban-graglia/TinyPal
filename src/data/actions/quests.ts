@@ -187,6 +187,25 @@ export function setQuestStatus(
   });
 }
 
+/**
+ * « Annuler » juste après un archivage : remet la quête exactement comme avant
+ * (statut, étapes faites, date de fin). Refusé si la quête n'est plus archivée entre-temps.
+ */
+export function undoArchiveQuest(
+  ctx: ActionContext,
+  before: Quest,
+): Promise<Result<Quest, QuestActionRefusal>> {
+  return inTransaction(ctx, async () => {
+    const current = await ctx.repos.quests.get(before.id);
+    if (!current) return refuse('quest_not_found');
+    if (current.status !== 'archived' || before.status === 'active') {
+      return refuse('transition_not_allowed');
+    }
+    await ctx.repos.quests.put(before);
+    return ok(before);
+  });
+}
+
 /** Suppression définitive, seulement pour une quête archivée. L'XP gagnée reste acquise. */
 export function deleteQuestForGood(
   ctx: ActionContext,

@@ -14,6 +14,9 @@ export const fr = {
   common: {
     back: 'Retour',
     undo: 'Annuler',
+    cancel: 'Annuler',
+    save: 'Enregistrer',
+    close: 'Fermer',
     xp: (n: number) => `+${n} XP`,
   },
 
@@ -133,6 +136,12 @@ export const fr = {
     keepDraft: 'Garder cette quête en brouillon ?',
     keepDraftYes: 'Oui, la garder',
     keepDraftNo: 'Non, l’oublier',
+    // Mode modification (depuis le tiroir)
+    editTitle: 'Modifier la quête',
+    stepDone: 'Faite',
+    keepChanges: 'Enregistrer tes changements ?',
+    keepChangesYes: 'Oui, enregistrer',
+    keepChangesNo: 'Non, laisser comme avant',
   },
 
   // 08 · tiroir
@@ -148,6 +157,10 @@ export const fr = {
     actionBackToReserve: 'Remettre en réserve',
     actionArchive: 'Archiver',
     accomplished: 'Ce que tu as accompli',
+    doneWhen: (when: string) => `Terminée ${when}`,
+    archives: 'Archives',
+    ideaUnarchive: 'Ressortir des archives',
+    deleteForGood: 'Supprimer pour de bon',
     emptyQuests: 'Rien dans le tiroir pour l’instant. C’est très bien comme ça.',
     ideaTurnIntoQuest: 'Transformer en quête',
     ideaEditText: 'Modifier le texte',
@@ -196,7 +209,6 @@ export const fr = {
   /** Écrans pas encore construits (remplacés au fil des étapes 13 à 17). */
   comingSoon: {
     title: {
-      drawer: 'Tiroir',
       settings: 'Réglages',
     },
     text: 'Cet écran arrive bientôt.',

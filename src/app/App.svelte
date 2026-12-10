@@ -5,6 +5,7 @@
   import BrainDumpScreen from '../ui/screens/brainDump/BrainDumpScreen.svelte';
   import EditorScreen from '../ui/screens/editor/EditorScreen.svelte';
   import PickScreen from '../ui/screens/pick/PickScreen.svelte';
+  import DrawerScreen from '../ui/screens/drawer/DrawerScreen.svelte';
   import ComingSoonScreen from '../ui/screens/placeholder/ComingSoonScreen.svelte';
   import { nav } from './navigation.svelte';
   import { store } from './store.svelte';
@@ -22,6 +23,8 @@
     <EditorScreen />
   {:else if nav.screen === 'pick'}
     <PickScreen />
+  {:else if nav.screen === 'drawer'}
+    <DrawerScreen />
   {:else}
     <ComingSoonScreen screen={nav.screen} />
   {/if}

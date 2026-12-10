@@ -16,6 +16,18 @@ export function dayKey(at: Date): string {
   return formatDate(day);
 }
 
+/**
+ * Nombre de jours de référence entre deux instants (0 = même jour, 1 = la veille…).
+ * Suit la règle des 4 h : une idée notée à 2 h du matin compte pour la veille.
+ */
+export function daysAgo(at: Date, now: Date): number {
+  const toUtcDay = (key: string) => {
+    const [y, m, d] = key.split('-').map(Number) as [number, number, number];
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.round((toUtcDay(dayKey(now)) - toUtcDay(dayKey(at))) / 86_400_000);
+}
+
 function formatDate(d: Date): string {
   const y = String(d.getFullYear()).padStart(4, '0');
   const m = String(d.getMonth() + 1).padStart(2, '0');

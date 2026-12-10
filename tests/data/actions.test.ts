@@ -239,6 +239,24 @@ describe('statuts', () => {
     expect(again).toMatchObject({ xpGained: 125, xpTotal: 250 });
   });
 
+  it('annuler l’archivage d’une quête terminée la remet terminée (étapes faites conservées)', async () => {
+    const { actions, repos } = setup();
+    const { quest } = unwrap(await actions.createQuest({ title: 'Q', steps: ['A'] }, true));
+    unwrap(await actions.validateStep(quest.id, quest.steps[0]!.id));
+    const before = (await repos.quests.get(quest.id))!;
+    unwrap(await actions.setQuestStatus(quest.id, 'archived'));
+    unwrap(await actions.undoArchiveQuest(before));
+    expect(await repos.quests.get(quest.id)).toEqual(before);
+    expect(before.status).toBe('done');
+    expect(before.steps[0]?.doneAt).not.toBeNull();
+  });
+
+  it('annuler l’archivage est refusé si la quête n’est plus archivée', async () => {
+    const { actions } = setup();
+    const { quest } = unwrap(await actions.createQuest({ title: 'Q' }, false));
+    expect(await actions.undoArchiveQuest(quest)).toEqual({ ok: false, reason: 'transition_not_allowed' });
+  });
+
   it('suppression définitive seulement depuis les archives, l’XP reste', async () => {
     const { actions, repos } = setup();
     const { quest } = unwrap(await actions.createQuest({ title: 'Q' }, true));

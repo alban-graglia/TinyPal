@@ -16,12 +16,30 @@
 
   // Idée du vide-cerveau à transformer (titre prérempli), si on vient de là.
   const ideaId = nav.editor.ideaId ?? null;
+  // Quête existante à modifier (depuis le tiroir) : mêmes champs, préremplis.
+  const editedQuest = nav.editor.questId ? store.quests.find((q) => q.id === nav.editor.questId) : undefined;
+  const editing = nav.editor.questId !== undefined;
 
-  let title = $state('');
-  let energy = $state<Energy>('normal');
-  let durationMin = $state<DurationMin | null>(null);
-  let steps = $state<{ key: number; text: string }[]>([]);
+  /** Une ligne de micro-étape. `id` : étape déjà enregistrée (elle garde son état « faite »). */
+  interface StepRow {
+    key: number;
+    id?: string;
+    text: string;
+    done: boolean;
+  }
+
   let nextKey = 0;
+  let title = $state(editedQuest?.title ?? '');
+  let energy = $state<Energy>(editedQuest?.energy ?? 'normal');
+  let durationMin = $state<DurationMin | null>(editedQuest?.durationMin ?? null);
+  let steps = $state<StepRow[]>(
+    (editedQuest?.steps ?? []).map((s) => ({ key: nextKey++, id: s.id, text: s.text, done: s.doneAt !== null })),
+  );
+
+  /** Résumé du formulaire, pour savoir si quelque chose a changé en mode modification. */
+  const snapshot = () =>
+    JSON.stringify({ title, energy, durationMin, steps: steps.map((s) => [s.id ?? null, s.text]) });
+  const original = snapshot();
   // Le conseil des micro-étapes n'est affiché qu'une seule fois pour toujours.
   const showTip = !store.settings.stepsTipSeen;
   let busy = $state(false);
@@ -34,10 +52,17 @@
   let pendingLeave: (() => void) | null = null;
 
   const hasTitle = $derived(title.trim().length > 0);
-  const dirty = $derived(hasTitle || steps.some((s) => s.text.trim().length > 0));
+  const dirty = $derived(
+    editing ? snapshot() !== original : hasTitle || steps.some((s) => s.text.trim().length > 0),
+  );
 
   onMount(() => {
-    titleInput?.focus();
+    // Quête introuvable (supprimée entre-temps) : on revient simplement en arrière.
+    if (editing && !editedQuest) {
+      goBack();
+      return;
+    }
+    if (!editing) titleInput?.focus();
     if (showTip) void store.updateSettings({ stepsTipSeen: true });
     if (ideaId) {
       store.repos.brainDumps.get(ideaId).then((idea) => {
@@ -56,7 +81,7 @@
   async function addStep() {
     if (steps.length >= MAX_STEPS) return;
     const key = nextKey++;
-    steps.push({ key, text: '' });
+    steps.push({ key, text: '', done: false });
     // Le nouveau champ reçoit le curseur.
     await Promise.resolve();
     document.querySelector<HTMLInputElement>(`[data-step-key="${key}"]`)?.focus();
@@ -70,6 +95,18 @@
     if (!hasTitle || busy) return false;
     busy = true;
     try {
+      if (editedQuest) {
+        // Mode modification : les étapes déjà faites gardent leur état, et l'XP ne bouge jamais.
+        const result = await store.updateQuest(editedQuest.id, {
+          title,
+          energy,
+          durationMin,
+          steps: steps.map((s) => ({ id: s.id, text: s.text })),
+        });
+        if (!result.ok) return false;
+        saved = true;
+        return true;
+      }
       const result = await store.createQuest(
         {
           title,
@@ -92,6 +129,14 @@
 
   async function startNow() {
     if (await save(true)) go('home');
+  }
+
+  async function saveChanges() {
+    if (await save(false)) goBack();
+  }
+
+  function submit() {
+    void (editing ? saveChanges() : startNow());
   }
 
   async function putInReserve() {
@@ -124,10 +169,12 @@
     <form
       onsubmit={(e) => {
         e.preventDefault();
-        void startNow();
+        submit();
       }}
     >
-      {#if ideaId}
+      {#if editing}
+        <h1>{t.questEditor.editTitle}</h1>
+      {:else if ideaId}
         <h1>{t.questEditor.fromIdeaTitle}</h1>
       {/if}
 
@@ -162,6 +209,11 @@
           {/if}
           {#each steps as step, i (step.key)}
             <div class="step-row">
+              {#if step.done}
+                <span class="done-mark" role="img" aria-label={t.questEditor.stepDone} title={t.questEditor.stepDone}
+                  >✓</span
+                >
+              {/if}
               <input
                 data-step-key={step.key}
                 bind:value={step.text}
@@ -186,10 +238,14 @@
       </div>
 
       <div class="actions">
-        <Button type="submit" full disabled={!hasTitle || busy}>{t.questEditor.startNow}</Button>
-        <Button variant="secondary" full disabled={!hasTitle || busy} onclick={putInReserve}>
-          {t.questEditor.putInReserve}
-        </Button>
+        {#if editing}
+          <Button type="submit" full disabled={!hasTitle || busy}>{t.common.save}</Button>
+        {:else}
+          <Button type="submit" full disabled={!hasTitle || busy}>{t.questEditor.startNow}</Button>
+          <Button variant="secondary" full disabled={!hasTitle || busy} onclick={putInReserve}>
+            {t.questEditor.putInReserve}
+          </Button>
+        {/if}
       </div>
     </form>
   </Card>
@@ -197,9 +253,9 @@
 
 <ConfirmDialog
   open={leaveDialogOpen}
-  message={t.questEditor.keepDraft}
-  confirmLabel={t.questEditor.keepDraftYes}
-  cancelLabel={t.questEditor.keepDraftNo}
+  message={editing ? t.questEditor.keepChanges : t.questEditor.keepDraft}
+  confirmLabel={editing ? t.questEditor.keepChangesYes : t.questEditor.keepDraftYes}
+  cancelLabel={editing ? t.questEditor.keepChangesNo : t.questEditor.keepDraftNo}
   onConfirm={keepDraft}
   onCancel={dropDraft}
 />
@@ -260,6 +316,16 @@
   .step-row {
     display: flex;
     gap: var(--space-2);
+  }
+
+  .done-mark {
+    flex-shrink: 0;
+    width: var(--touch-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-reward);
+    font-size: var(--font-size-quest-title);
   }
 
   .remove {

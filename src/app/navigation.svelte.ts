@@ -11,6 +11,8 @@ export type ScreenId = 'home' | 'pick' | 'editor' | 'brainDump' | 'drawer' | 'se
 export interface EditorParams {
   /** Idée du vide-cerveau à transformer en quête (titre prérempli). */
   ideaId?: string;
+  /** Quête existante à modifier (depuis le tiroir). */
+  questId?: string;
 }
 
 export const nav = $state<{ screen: ScreenId; previous: ScreenId; editor: EditorParams }>({

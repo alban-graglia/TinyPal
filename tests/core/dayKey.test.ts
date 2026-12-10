@@ -67,3 +67,24 @@ describe('dayKey : jour de référence (règle des 4 h)', () => {
     });
   });
 });
+
+describe('daysAgo : jours écoulés (règle des 4 h)', () => {
+  it('même jour, veille, semaine', async () => {
+    const { daysAgo } = await import('../../src/core/gamification');
+    const now = local(2026, 12, 10, 14);
+    expect(daysAgo(local(2026, 12, 10, 9), now)).toBe(0);
+    expect(daysAgo(local(2026, 12, 9, 22), now)).toBe(1);
+    expect(daysAgo(local(2026, 12, 3, 12), now)).toBe(7);
+  });
+
+  it('2 h du matin compte pour la veille', async () => {
+    const { daysAgo } = await import('../../src/core/gamification');
+    expect(daysAgo(local(2026, 12, 10, 2), local(2026, 12, 10, 14))).toBe(1);
+  });
+
+  it('à travers le changement d’heure', async () => {
+    const { daysAgo } = await import('../../src/core/gamification');
+    expect(daysAgo(local(2026, 3, 28, 12), local(2026, 3, 30, 12))).toBe(2);
+    expect(daysAgo(local(2026, 10, 24, 12), local(2026, 10, 26, 12))).toBe(2);
+  });
+});

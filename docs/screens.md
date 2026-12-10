@@ -92,7 +92,8 @@ Tous les écrans partagent trois zones.
 ### 05c · état capturé
 - Le champ se vide, le compagnon passe en `happy`, la carte affiche une coche douce.
 - Texte : « C'est noté ! » avec, en petit, `+5 XP` (uniquement tant que le plafond de 10 captures récompensées du jour n'est pas atteint ; au-delà, seulement « C'est noté ! »).
-- Après environ 1,2 seconde, la carte revient à l'état vide avec le clavier ouvert, prête pour une autre idée. Bouton secondaire « Terminer » qui revient à l'écran précédent.
+- Après environ 1,2 seconde, la carte revient à l'état vide avec le clavier ouvert, prête pour une autre idée. Bouton secondaire « Terminer » **toujours visible**, qui revient à l'écran précédent (décision validée).
+- Pas de « Transformer en quête » ici (l'état capturé est trop court) : la transformation se fait depuis le tiroir. Une idée tapée mais pas notée n'est pas retenue en quittant l'écran (décision validée : l'écran reste ultra-rapide).
 - Son `capture` (très discret), vibration `tap` légère.
 
 ## 06 · pick-quest [maquette]
@@ -150,6 +151,15 @@ Tous les écrans partagent trois zones.
 - Préférer **archiver** (réversible) à supprimer.
 - Après archivage : toast « Rangé. » avec bouton « Annuler » pendant environ 5 secondes.
 - Suppression définitive (seulement depuis les archives) : confirmation « Supprimer pour de bon ? Tu ne pourras pas revenir en arrière. » Boutons « Garder » (principal) et « Supprimer ».
+- **Où sont les archives** (décision validée) : dans chaque onglet, une section repliée « Archives » tout en bas (sous « Ce que tu as accompli » pour les quêtes). Un tap sur un élément archivé propose « Remettre en réserve » (quête) ou « Ressortir des archives » (idée), et « Supprimer pour de bon ».
+
+### Implémentation (étape 16)
+- Quêtes terminées : « Terminée hier », « Terminée il y a 3 jours »… Date en mots : aujourd'hui, hier, il y a N jours (2 à 6), la semaine dernière (7 à 13), il y a un moment (14 et plus), avec la règle des 4 h.
+- Feuille d'actions d'une quête terminée : « Remettre en réserve » (étapes remises à zéro), « Archiver ».
+- « Annuler » après un archivage remet la quête exactement comme avant (une quête terminée reste terminée).
+- « Modifier » ouvre l'éditeur (07) en mode modification : titre « Modifier la quête », champs préremplis, étapes faites marquées d'un ✓ (on peut les renommer ou les retirer, l'XP ne bouge jamais), un seul bouton « Enregistrer ». En quittant avec des changements : « Enregistrer tes changements ? » → « Oui, enregistrer » / « Non, laisser comme avant ».
+- « Modifier le texte » d'une idée : petite fenêtre avec le champ, « Enregistrer » / « Annuler ».
+- L'onglet ouvert est gardé quand on revient au tiroir.
 
 ## 09 · settings (réglages) [maquette partielle + proposé]
 

@@ -1,4 +1,4 @@
-export { DAY_START_HOUR, dayKey } from './dayKey';
+export { DAY_START_HOUR, dayKey, daysAgo } from './dayKey';
 export { XP_PER_LEVEL, levelFromXp, xpInLevel } from './level';
 export type { Rng, IdFactory, EventContext, RandomEventContext } from './context';
 export {

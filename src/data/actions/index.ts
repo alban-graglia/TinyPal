@@ -1,3 +1,4 @@
+import type { Quest } from '../../core/models';
 import type { TinyPalDb } from '../db';
 import { actionContext, type ActionDeps } from './context';
 import * as ideas from './ideas';
@@ -25,6 +26,7 @@ export function createActions(db: TinyPalDb, deps: Partial<ActionDeps> = {}) {
     startQuest: (questId: string) => quests.startQuest(ctx, questId),
     setQuestStatus: (questId: string, to: Parameters<typeof quests.setQuestStatus>[2]) =>
       quests.setQuestStatus(ctx, questId, to),
+    undoArchiveQuest: (before: Quest) => quests.undoArchiveQuest(ctx, before),
     deleteQuestForGood: (questId: string) => quests.deleteQuestForGood(ctx, questId),
     validateStep: (questId: string, stepId: string) => quests.validateStep(ctx, questId, stepId),
     finishQuest: (questId: string) => quests.finishQuest(ctx, questId),
