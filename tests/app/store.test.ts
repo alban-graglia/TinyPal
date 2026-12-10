@@ -98,6 +98,26 @@ describe('état de l’appli', () => {
     expect(store.activeQuest?.title).toBe('B');
   });
 
+  it('vide-cerveau : +5 XP, puis 0 au-delà de 10 dans la journée, idée toujours notée', async () => {
+    const store = newStore();
+    await store.refresh();
+    const gains: number[] = [];
+    for (let i = 0; i < 11; i++) {
+      const r = await store.captureIdea(`idée ${i}`);
+      gains.push(r.ok ? r.value.xpGained : -1);
+    }
+    expect(gains).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0]);
+    expect(store.xpTotal).toBe(50);
+    expect(await store.repos.brainDumps.getAll()).toHaveLength(11);
+  });
+
+  it('vide-cerveau : une idée vide n’est pas notée', async () => {
+    const store = newStore();
+    await store.refresh();
+    expect(await store.captureIdea('   ')).toEqual({ ok: false, reason: 'text_empty' });
+    expect(store.xpTotal).toBe(0);
+  });
+
   it('mettre de côté libère l’accueil', async () => {
     const store = newStore();
     await store.refresh();

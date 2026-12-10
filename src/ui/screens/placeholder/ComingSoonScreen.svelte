@@ -9,7 +9,7 @@
   import ScreenLayout from '../ScreenLayout.svelte';
 
   interface Props {
-    screen: Exclude<ScreenId, 'home' | 'pick' | 'editor'>;
+    screen: Exclude<ScreenId, 'home' | 'pick' | 'editor' | 'brainDump'>;
   }
 
   let { screen }: Props = $props();
@@ -27,7 +27,7 @@
   }
 </script>
 
-<ScreenLayout mood="neutral" current={screen === 'brainDump' ? 'brainDump' : null}>
+<ScreenLayout mood="neutral" current={null}>
   <Card>
     <h1>{t.comingSoon.title[screen]}</h1>
     <p>{t.comingSoon.text}</p>

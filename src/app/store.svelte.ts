@@ -117,6 +117,11 @@ export class AppStore {
     return this.run(() => this.actions.finishQuest(questId), beforeRefresh);
   }
 
+  /** Note une idée dans le vide-cerveau (+5 XP tant que le plafond du jour n'est pas atteint). */
+  captureIdea(text: string) {
+    return this.run(() => this.actions.captureIdea(text));
+  }
+
   setAside(questId: string) {
     return this.run(() => this.actions.setQuestStatus(questId, 'aside'));
   }
