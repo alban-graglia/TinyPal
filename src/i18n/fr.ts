@@ -58,7 +58,7 @@ export const fr = {
   noQuest: {
     title: 'Qu’est-ce qu’on fait maintenant ?',
     subtitle: 'Pioche une quête selon ton énergie, ou crée-en une nouvelle.',
-    bubbles: ['Un petit pas suffit pour démarrer.', 'Prêt quand tu l’es.', 'On y va à ton rythme.'],
+    bubbles: ['Un petit pas suffit pour démarrer.', 'Quand tu veux, je suis là.', 'On y va à ton rythme.'],
     pick: 'Piocher une quête',
     create: 'Créer une nouvelle quête',
     emptyReserveSubtitle: 'Ta réserve est vide, c’est le moment d’en créer une.',
@@ -190,16 +190,19 @@ export const fr = {
     resetCancel: 'Non, garder',
   },
 
-  /** Page d'aperçu provisoire de l'étape 10 (supprimée à l'étape 12). */
+  /** Page d'aperçu provisoire des étapes 10 et 11 (supprimée à l'étape 12). */
   preview: {
-    title: 'Aperçu du thème',
-    colors: 'Couleurs',
-    typography: 'Typographie',
-    companions: 'Compagnons',
-    energies: 'Énergies',
+    title: 'Aperçu des composants',
+    buttons: 'Boutons',
+    disabled: 'Désactivé',
+    xp: 'Barre d’XP (essaie les boutons)',
+    addXp: (n: number) => `+${n} XP`,
     bubble: 'Bulle',
-    sampleText: 'Atkinson Hyperlegible : 0 1 2 3 4 5 6 7 8 9, Il1 O0',
-    sampleItalic: 'Italique, et gras italique',
+    showBubbleDown: 'Bulle queue en bas',
+    showBubbleUp: 'Bulle queue en haut',
+    energies: 'Énergies',
+    companions: 'Compagnons',
+    bottomBar: 'Barre du bas (touche pour changer)',
   },
 } as const;
 

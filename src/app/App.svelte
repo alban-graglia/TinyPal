@@ -1,86 +1,94 @@
 <script lang="ts">
-  // Page d'aperçu provisoire (étape 10) : vérifier le thème, la police et les images.
+  // Page d'aperçu provisoire (étapes 10 et 11) : essayer les composants avant les vrais écrans.
   // Elle sera remplacée par les vrais écrans à l'étape 12.
+  import type { CompanionMood, Energy } from '../core/models';
   import { t } from '../i18n';
-  import { COMPANIONS, ENERGIES, MOODS, companionUrl, energySvg } from '../ui/assets';
+  import { COMPANIONS, MOODS } from '../ui/assets';
+  import Companion from '../ui/companion/Companion.svelte';
+  import BottomBar from '../ui/components/BottomBar.svelte';
+  import Bubble from '../ui/components/Bubble.svelte';
+  import Button from '../ui/components/Button.svelte';
+  import Card from '../ui/components/Card.svelte';
+  import EnergyPicker from '../ui/components/EnergyPicker.svelte';
+  import Header from '../ui/components/Header.svelte';
+  import QuestMeta from '../ui/components/QuestMeta.svelte';
 
-  const swatches = [
-    'bg-main',
-    'bg-card',
-    'text-main',
-    'text-sub',
-    'accent-main',
-    'accent-reward',
-    'button-secondary-bg',
-    'border-subtle',
-    'xp-track',
-    'bubble-border',
-    'energy-low',
-    'energy-normal',
-    'energy-high',
-  ];
+  let xpTotal = $state(4750);
+  let mood = $state<CompanionMood>('focused');
+  let energy = $state<Energy>('normal');
+  let bubbleDown = $state<string | null>(null);
+  let bubbleUp = $state<string | null>(t.pickQuest.bubble);
+  let current = $state<'home' | 'brainDump'>('home');
 </script>
 
 <main>
+  <Header companion="racoon" {mood} {xpTotal} onDrawer={() => {}} />
+  <Bubble text={bubbleUp} tail="up" duration={0} onDismiss={() => (bubbleUp = null)} />
+
   <h1>{t.preview.title}</h1>
 
-  <section>
-    <h2>{t.preview.colors}</h2>
-    <div class="swatches">
-      {#each swatches as name (name)}
-        <div class="swatch">
-          <span class="chip" style:background={`var(--color-${name})`}></span>
-          <code>{name}</code>
-        </div>
-      {/each}
-      <div class="swatch">
-        <span class="chip" style:background="var(--gradient-xp-fill)"></span>
-        <code>xp-fill</code>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>{t.preview.typography}</h2>
-    <p class="screen-title">{t.firstUse.title}</p>
-    <p class="quest-title">{t.questEditor.titlePlaceholder}</p>
-    <p>{t.preview.sampleText}</p>
-    <p class="caption">{t.activeQuest.stepOf(2, 5)} · {t.energy.duration(10)}</p>
-    <p><em>{t.preview.sampleItalic}</em></p>
-  </section>
-
-  <section>
-    <h2>{t.preview.bubble}</h2>
-    <p class="bubble">{t.activeQuest.stepDoneBubble(1, 25, 4)}</p>
-  </section>
-
-  <section>
-    <h2>{t.preview.energies}</h2>
+  <Card>
+    <h2>{t.preview.xp}</h2>
     <div class="row">
-      {#each ENERGIES as energy (energy)}
-        <div class="energy" style:color={`var(--color-energy-${energy})`}>
-          <!-- SVG de nos propres fichiers (src/assets), pas une donnée utilisateur. -->
-          {@html energySvg(energy)}
-          <span>{t.energy.label[energy]}</span>
-        </div>
-      {/each}
+      <Button variant="secondary" onclick={() => (xpTotal += 25)}>{t.preview.addXp(25)}</Button>
+      <Button variant="secondary" onclick={() => (xpTotal += 125)}>{t.preview.addXp(125)}</Button>
+      <Button variant="secondary" onclick={() => (xpTotal += 300)}>{t.preview.addXp(300)}</Button>
     </div>
-  </section>
+  </Card>
 
-  <section>
+  <Card>
+    <h2>{t.preview.buttons}</h2>
+    <Button full>{t.activeQuest.validateStep}</Button>
+    <Button variant="secondary" full>{t.pickQuest.redraw}</Button>
+    <Button full disabled>{t.preview.disabled}</Button>
+  </Card>
+
+  <Card>
+    <h2>{t.preview.bubble}</h2>
+    <Bubble text={bubbleDown} onDismiss={() => (bubbleDown = null)} />
+    <div class="row">
+      <Button variant="secondary" onclick={() => (bubbleDown = t.activeQuest.stepDoneBubble(1, 25, 4))}>
+        {t.preview.showBubbleDown}
+      </Button>
+      <Button variant="secondary" onclick={() => (bubbleUp = t.pickQuest.bubble)}>
+        {t.preview.showBubbleUp}
+      </Button>
+    </div>
+  </Card>
+
+  <Card>
+    <h2>{t.preview.energies}</h2>
+    <p class="caption">{t.pickQuest.energyLabel}</p>
+    <EnergyPicker bind:value={energy} label={t.pickQuest.energyLabel} />
+    <Card inner>
+      <QuestMeta {energy} durationMin={10} small />
+    </Card>
+    <QuestMeta {energy} durationMin={25} />
+    <QuestMeta energy="low" durationMin={null} />
+  </Card>
+
+  <Card>
     <h2>{t.preview.companions}</h2>
     {#each COMPANIONS as companion (companion)}
-      <h3>{t.companions.name[companion]}</h3>
       <div class="row">
-        {#each MOODS as mood (mood)}
-          <figure>
-            <img src={companionUrl(companion, mood)} alt={`${t.companions.name[companion]} ${mood}`} />
-            <figcaption>{mood}</figcaption>
-          </figure>
+        {#each MOODS as m (m)}
+          <button class="mood" type="button" onclick={() => (mood = m)} aria-label={m}>
+            <Companion {companion} mood={m} size="header" decorative />
+          </button>
         {/each}
       </div>
     {/each}
-  </section>
+    <div class="center">
+      <Companion companion="racoon" {mood} size="card" />
+    </div>
+  </Card>
+
+  <h2>{t.preview.bottomBar}</h2>
+  <BottomBar
+    {current}
+    onBrainDump={() => (current = 'brainDump')}
+    onHome={() => (current = 'home')}
+  />
 </main>
 
 <style>
@@ -90,85 +98,38 @@
     padding: var(--screen-padding);
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
+
   h1 {
     font-size: var(--font-size-screen-title);
   }
+
   h2 {
     font-size: var(--font-size-body);
     color: var(--color-text-sub);
-    margin-bottom: var(--space-2);
   }
-  h3 {
-    font-size: var(--font-size-body);
-    margin: var(--space-3) 0 var(--space-2);
-  }
-  section {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-card);
-    padding: var(--space-3);
-  }
-  .swatches {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-2);
-  }
-  .swatch {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--font-size-caption);
-  }
-  .chip {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-tile);
-    border: 1px solid var(--color-border-subtle);
-    flex-shrink: 0;
-  }
-  .screen-title {
-    font-size: var(--font-size-screen-title);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-title);
-  }
-  .quest-title {
-    font-size: var(--font-size-quest-title);
-    font-weight: var(--font-weight-bold);
-  }
+
   .caption {
     font-size: var(--font-size-caption);
     color: var(--color-text-sub);
   }
-  .bubble {
-    background: var(--color-bubble-bg);
-    border: 2px solid var(--color-bubble-border);
-    color: var(--color-bubble-text);
-    border-radius: var(--radius-bubble);
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--font-size-bubble);
-  }
+
   .row {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
-  .energy {
+
+  .center {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: var(--font-size-caption);
-    flex: 1;
+    justify-content: center;
   }
-  .energy span {
-    color: var(--color-text-sub);
-  }
-  figure {
-    margin: 0;
-    width: 72px;
-    text-align: center;
-    font-size: var(--font-size-caption);
-    color: var(--color-text-sub);
+
+  .mood {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 </style>

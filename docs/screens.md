@@ -39,7 +39,7 @@ Tous les écrans partagent trois zones.
 - **Sous-titre** (remplace le lorem ipsum) : « Pioche une quête selon ton énergie, ou crée-en une nouvelle. »
 - **Bulle** (variante 02a-chat, remplace le lorem ipsum), une phrase au hasard parmi :
   - « Un petit pas suffit pour démarrer. »
-  - « Prêt quand tu l'es. »
+  - « Quand tu veux, je suis là. » (version neutre, décision validée)
   - « On y va à ton rythme. »
 - **Boutons** : « Piocher une quête » (principal) → écran 06 ; « Créer une nouvelle quête » (secondaire) → écran 07.
 - **Cas réserve vide** : le bouton « Piocher une quête » est remplacé par « Créer ma première quête de la journée », et le sous-titre devient « Ta réserve est vide, c'est le moment d'en créer une. »
