@@ -1,6 +1,7 @@
 <script lang="ts">
   // 09a · Réglages : compagnon, sons, vibrations, animations, sauvegarde, à propos, remise à zéro.
   import { go, goBack, nav } from '../../../app/navigation.svelte';
+  import { feedback } from '../../../app/rewards';
   import { store } from '../../../app/store.svelte';
   import { showToast } from '../../../app/toast.svelte';
   import { APP_VERSION } from '../../../app/version';
@@ -111,7 +112,10 @@
           bind:value={volume}
           disabled={!store.settings.soundOn}
           aria-valuetext={t.settings.volumePercent(volume)}
-          onchange={() => store.updateSettings({ volume: volume / 100 })}
+          onchange={async () => {
+            await store.updateSettings({ volume: volume / 100 });
+            feedback.previewSound();
+          }}
         />
         <span class="value">{t.settings.volumePercent(volume)}</span>
       </label>

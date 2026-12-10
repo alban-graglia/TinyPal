@@ -204,3 +204,20 @@ Tous les écrans partagent trois zones.
 | `timer-end` | Fin de minuteur (plus tard) | Doux, jamais strident |
 
 Vibrations : `tap` (léger), `validate` (court), `celebrate` (motif en deux temps). Toutes désactivables dans les réglages.
+
+### Implémentation (étape 18)
+- Sons fabriqués par le code (`src/services/sounds.ts`), tous sous 1 s, jamais au-dessus de 2000 Hz, adoucis par un filtre. Remplaçables par des fichiers en gardant les mêmes identifiants.
+- Récompenses (`src/app/feedback.ts`) :
+
+| Moment | Son | Vibration | Effet |
+|---|---|---|---|
+| Idée notée | `capture` | `tap` | petites étincelles |
+| Micro-étape | `step-complete` | `validate` | étincelles depuis le bouton |
+| Coup critique | `critical` | `celebrate` | grand éclat doré |
+| Quête terminée | `quest-complete` | `celebrate` | confettis |
+| Niveau atteint | `level-up` (0,7 s après le précédent) | `celebrate` | grand éclat doré |
+
+- Effets dessinés sur un canevas transparent qui ne bloque jamais les taps ; couleurs lues dans les tokens. L'animation s'arrête dès qu'il n'y a plus rien à dessiner.
+- Animations réduites : les particules ne bougent pas, elles apparaissent et s'effacent.
+- Dans les réglages, lâcher le curseur de volume joue un aperçu (`step-complete`).
+- Le son est préparé au premier toucher de l'écran (exigence des navigateurs).

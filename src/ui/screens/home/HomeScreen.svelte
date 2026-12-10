@@ -2,6 +2,8 @@
   // Accueil : choisit l'état à afficher (01, 02, 03 ou 04) et relie les boutons aux actions.
   import { onDestroy } from 'svelte';
   import { go } from '../../../app/navigation.svelte';
+  import { focusOrigin, rewardsForFinish, rewardsForStep } from '../../../app/feedback';
+  import { feedback } from '../../../app/rewards';
   import { store } from '../../../app/store.svelte';
   import type { CompanionMood } from '../../../core/models';
   import { t } from '../../../i18n';
@@ -64,12 +66,15 @@
   async function validate(stepId: string) {
     const quest = store.activeQuest;
     if (!quest || busy) return;
+    // Point de départ des étincelles : le bouton touché (lu avant qu’il ne soit désactivé).
+    const origin = focusOrigin();
     busy = true;
     try {
       // On prépare l'affichage avant la relecture de la base (pas de passage visible par l'écran 02).
       await store.validateStep(quest.id, stepId, (result) => {
         if (!result.ok) return;
         const r = result.value;
+        feedback.celebrate(rewardsForStep(r), origin);
         if (r.questCompleted) {
           // Dernière étape : pas de bulle d'étape, on enchaîne vers l'écran 04.
           showFinished(r.xpGained, r.levelReached);
@@ -89,10 +94,13 @@
   async function finish() {
     const quest = store.activeQuest;
     if (!quest || busy) return;
+    const origin = focusOrigin();
     busy = true;
     try {
       await store.finishQuest(quest.id, (result) => {
-        if (result.ok) showFinished(result.value.xpGained, result.value.levelReached);
+        if (!result.ok) return;
+        feedback.celebrate(rewardsForFinish(result.value.levelReached), origin);
+        showFinished(result.value.xpGained, result.value.levelReached);
       });
     } finally {
       busy = false;

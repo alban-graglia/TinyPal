@@ -7,11 +7,14 @@
   import PickScreen from '../ui/screens/pick/PickScreen.svelte';
   import DrawerScreen from '../ui/screens/drawer/DrawerScreen.svelte';
   import SettingsScreen from '../ui/screens/settings/SettingsScreen.svelte';
+  import Effects from '../ui/effects/Effects.svelte';
   import { nav } from './navigation.svelte';
+  import { prepareAudioOnFirstTouch } from './rewards';
   import { store } from './store.svelte';
   import { hideToast, toastState } from './toast.svelte';
 
   store.refresh();
+  prepareAudioOnFirstTouch();
 </script>
 
 {#if store.ready}
@@ -29,6 +32,8 @@
     <SettingsScreen />
   {/if}
 {/if}
+
+<Effects />
 
 <Toast
   text={toastState.current?.text ?? null}

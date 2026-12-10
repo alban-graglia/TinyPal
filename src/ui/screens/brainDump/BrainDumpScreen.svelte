@@ -3,6 +3,8 @@
   import { onDestroy, onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import { goBack } from '../../../app/navigation.svelte';
+  import { focusOrigin } from '../../../app/feedback';
+  import { feedback } from '../../../app/rewards';
   import { store } from '../../../app/store.svelte';
   import { BRAINDUMP_TEXT_MAX } from '../../../core/rules';
   import { t } from '../../../i18n';
@@ -29,10 +31,12 @@
 
   async function save() {
     if (!canSave) return;
+    const origin = focusOrigin();
     busy = true;
     try {
       const result = await store.captureIdea(text);
       if (!result.ok) return;
+      feedback.celebrate(['capture'], origin);
       text = '';
       captured = { xpGained: result.value.xpGained };
       clearTimeout(timer);
