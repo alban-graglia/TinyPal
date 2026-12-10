@@ -22,8 +22,8 @@
   let durationMin = $state<DurationMin | null>(null);
   let steps = $state<{ key: number; text: string }[]>([]);
   let nextKey = 0;
-  let showOptions = $state(false);
-  let showTip = $state(false);
+  // Le conseil des micro-étapes n'est affiché qu'une seule fois pour toujours.
+  const showTip = !store.settings.stepsTipSeen;
   let busy = $state(false);
   /** La quête a été enregistrée : on peut partir sans rien demander. */
   let saved = false;
@@ -38,6 +38,7 @@
 
   onMount(() => {
     titleInput?.focus();
+    if (showTip) void store.updateSettings({ stepsTipSeen: true });
     if (ideaId) {
       store.repos.brainDumps.get(ideaId).then((idea) => {
         if (idea && title === '') title = [...idea.text].slice(0, QUEST_TITLE_MAX).join('');
@@ -51,15 +52,6 @@
       return false;
     });
   });
-
-  function openOptions() {
-    showOptions = true;
-    // Le conseil n'est affiché qu'une seule fois pour toujours.
-    if (!store.settings.stepsTipSeen) {
-      showTip = true;
-      void store.updateSettings({ stepsTipSeen: true });
-    }
-  }
 
   async function addStep() {
     if (steps.length >= MAX_STEPS) return;
@@ -152,54 +144,46 @@
         />
       </label>
 
-      {#if !showOptions}
-        <button type="button" class="link" onclick={openOptions}>{t.questEditor.moreOptions}</button>
-      {:else}
-        <div class="options">
-          <div class="field">
-            <span class="label">{t.questEditor.energyLabel}</span>
-            <EnergyPicker bind:value={energy} label={t.questEditor.energyLabel} />
-          </div>
-
-          <div class="field">
-            <span class="label">{t.questEditor.durationLabel}</span>
-            <DurationPicker bind:value={durationMin} label={t.questEditor.durationLabel} />
-          </div>
-
-          <div class="field">
-            <span class="label">{t.questEditor.stepsLabel}</span>
-            {#if showTip}
-              <p class="tip">{t.questEditor.stepsTip}</p>
-            {/if}
-            {#each steps as step, i (step.key)}
-              <div class="step-row">
-                <input
-                  data-step-key={step.key}
-                  bind:value={step.text}
-                  type="text"
-                  maxlength={STEP_TEXT_MAX}
-                  placeholder={t.questEditor.stepPlaceholder(i + 1)}
-                  aria-label={t.questEditor.stepPlaceholder(i + 1)}
-                  autocomplete="off"
-                />
-                <button
-                  type="button"
-                  class="remove"
-                  aria-label={t.questEditor.removeStep}
-                  onclick={() => removeStep(step.key)}>×</button
-                >
-              </div>
-            {/each}
-            {#if steps.length < MAX_STEPS}
-              <Button variant="secondary" full onclick={addStep}>{t.questEditor.addStep}</Button>
-            {/if}
-          </div>
-
-          <button type="button" class="link" onclick={() => (showOptions = false)}>
-            {t.questEditor.lessOptions}
-          </button>
+      <div class="options">
+        <div class="field">
+          <span class="label">{t.questEditor.energyLabel}</span>
+          <EnergyPicker bind:value={energy} label={t.questEditor.energyLabel} />
         </div>
-      {/if}
+
+        <div class="field">
+          <span class="label">{t.questEditor.durationLabel}</span>
+          <DurationPicker bind:value={durationMin} label={t.questEditor.durationLabel} />
+        </div>
+
+        <div class="field">
+          <span class="label">{t.questEditor.stepsLabel}</span>
+          {#if showTip}
+            <p class="tip">{t.questEditor.stepsTip}</p>
+          {/if}
+          {#each steps as step, i (step.key)}
+            <div class="step-row">
+              <input
+                data-step-key={step.key}
+                bind:value={step.text}
+                type="text"
+                maxlength={STEP_TEXT_MAX}
+                placeholder={t.questEditor.stepPlaceholder(i + 1)}
+                aria-label={t.questEditor.stepPlaceholder(i + 1)}
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="remove"
+                aria-label={t.questEditor.removeStep}
+                onclick={() => removeStep(step.key)}>×</button
+              >
+            </div>
+          {/each}
+          {#if steps.length < MAX_STEPS}
+            <Button variant="secondary" full onclick={addStep}>{t.questEditor.addStep}</Button>
+          {/if}
+        </div>
+      </div>
 
       <div class="actions">
         <Button type="submit" full disabled={!hasTitle || busy}>{t.questEditor.startNow}</Button>
@@ -287,19 +271,6 @@
     border-radius: var(--radius-button);
     color: var(--color-text-sub);
     font-size: var(--font-size-quest-title);
-    cursor: pointer;
-  }
-
-  .link {
-    align-self: flex-start;
-    min-height: var(--touch-min);
-    padding: 0;
-    background: none;
-    border: none;
-    color: var(--color-accent-main);
-    font-size: var(--font-size-caption);
-    text-decoration: underline;
-    text-underline-offset: 3px;
     cursor: pointer;
   }
 

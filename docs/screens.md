@@ -116,12 +116,11 @@ Tous les écrans partagent trois zones.
 - **Accès** : depuis 01, 02, 04, 05c (« Transformer en quête »), et depuis le tiroir (« Modifier »).
 - **Compagnon** : `neutral`. **Bulle** : « Un titre suffit, on affinera plus tard. »
 
-### Mode minimal (par défaut)
+### Un seul écran, tout visible (décision validée : pas de « Plus d'options » ni de « Moins d'options »)
 - Un champ « Titre de la quête » (placeholder : « Par exemple : ranger mon bureau »). Maximum 80 caractères.
-- Lien discret « Plus d'options » qui déplie les champs ci-dessous.
 - Boutons : « Commencer maintenant » (principal, actif dès qu'il y a un titre) et « Mettre en réserve » (secondaire).
 
-### Mode complet (après « Plus d'options »)
+### Champs facultatifs, toujours affichés sous le titre
 - **Énergie** : trois pastilles, `Mode normal` sélectionné par défaut.
 - **Durée** : puces « 5 min », « 10 min », « 25 min », « Pas de durée » (par défaut).
 - **Micro-étapes** : liste de champs courts, bouton « + Ajouter une micro-étape ». Chaque étape peut être supprimée. Recommandation affichée **une seule fois pour toujours** (réglage invisible `stepsTipSeen`, décision validée) : « Des étapes toutes petites, c'est le secret. » Maximum 10 étapes en V0.
