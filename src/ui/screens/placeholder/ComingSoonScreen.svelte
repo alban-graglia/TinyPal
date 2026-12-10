@@ -9,7 +9,7 @@
   import ScreenLayout from '../ScreenLayout.svelte';
 
   interface Props {
-    screen: Exclude<ScreenId, 'home'>;
+    screen: Exclude<ScreenId, 'home' | 'pick'>;
   }
 
   let { screen }: Props = $props();

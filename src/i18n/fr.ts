@@ -195,7 +195,6 @@ export const fr = {
   /** Écrans pas encore construits (remplacés au fil des étapes 13 à 17). */
   comingSoon: {
     title: {
-      pick: 'Piocher une quête',
       editor: 'Créer une quête',
       brainDump: 'Vide-cerveau',
       drawer: 'Tiroir',

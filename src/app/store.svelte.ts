@@ -3,15 +3,16 @@
  * Après chaque action, on relit la base : les écrans affichent toujours ce qui est enregistré.
  * Aucune règle de jeu ici : tout passe par core/ (calculs) et data/actions (écritures).
  */
-import { questsDoneToday } from '../core/gamification';
+import { questsDoneToday, type Rng } from '../core/gamification';
 import {
   DEFAULT_SETTINGS,
   type CompanionId,
+  type Energy,
   type GameEvent,
   type Quest,
   type Settings,
 } from '../core/models';
-import type { Result } from '../core/rules';
+import { drawQuest, type DrawResult, type Result } from '../core/rules';
 import {
   createActions,
   type Actions,
@@ -38,9 +39,21 @@ export class AppStore {
   reserveCount = $derived(this.quests.filter((q) => q.status === 'reserve').length);
   companion = $derived<CompanionId>(this.settings.companion);
 
-  constructor(db: TinyPalDb) {
-    this.actions = createActions(db);
+  /** Hasard du tirage (remplaçable dans les tests). */
+  private readonly rng: Rng;
+
+  constructor(db: TinyPalDb, rng: Rng = Math.random) {
+    this.rng = rng;
+    this.actions = createActions(db, { rng });
     this.repos = repositories(db);
+  }
+
+  /**
+   * Tirage au sort d'une quête en réserve selon l'énergie (règles dans core/rules/draw).
+   * `lastProposedId` : la quête qu'on vient de proposer, à ne pas reproposer tout de suite.
+   */
+  draw(energy: Energy, lastProposedId: string | null): DrawResult {
+    return drawQuest(this.quests, energy, lastProposedId, this.rng);
   }
 
   /** Lit toute la base (au démarrage et après chaque action). */

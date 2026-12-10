@@ -61,6 +61,43 @@ describe('état de l’appli', () => {
     expect(store.questsDoneToday()).toBe(1);
   });
 
+  it('tirage : seulement les quêtes en réserve compatibles, avec le hasard fourni', async () => {
+    const { db } = freshDb();
+    const store = new AppStore(db, () => 0.99);
+    await store.refresh();
+    await store.createQuest({ title: 'Faible', energy: 'low' }, false);
+    await store.createQuest({ title: 'Forte', energy: 'high' }, false);
+    await store.createQuest({ title: 'En cours', energy: 'low' }, true);
+
+    const low = store.draw('low', null);
+    expect(low.candidateCount).toBe(1);
+    expect(low.quest?.title).toBe('Faible');
+
+    const high = store.draw('high', null);
+    expect(high.candidateCount).toBe(2);
+    // 0.99 → dernière candidate ; en excluant celle-ci, l'autre sort.
+    const again = store.draw('high', high.quest!.id);
+    expect(again.quest?.id).not.toBe(high.quest!.id);
+  });
+
+  it('tirage sans candidate : aucune quête proposée', async () => {
+    const store = newStore();
+    await store.refresh();
+    await store.createQuest({ title: 'Forte', energy: 'high' }, false);
+    expect(store.draw('low', null)).toEqual({ quest: null, candidateCount: 0 });
+  });
+
+  it('sélectionner depuis le tirage renvoie l’ancienne quête active en réserve', async () => {
+    const store = newStore();
+    await store.refresh();
+    const a = await store.createQuest({ title: 'A' }, true);
+    const b = await store.createQuest({ title: 'B' }, false);
+    if (!a.ok || !b.ok) throw new Error('création refusée');
+    const r = await store.startQuest(b.value.quest.id);
+    expect(r.ok && r.value.previousActiveId).toBe(a.value.quest.id);
+    expect(store.activeQuest?.title).toBe('B');
+  });
+
   it('mettre de côté libère l’accueil', async () => {
     const store = newStore();
     await store.refresh();
