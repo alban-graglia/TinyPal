@@ -104,6 +104,8 @@ tinypal/
 
 ## Assets fournis (zip `tinypal-assets`)
 
+> Intégrés à l'étape 10 : le dossier `tinypal-assets/` n'existe plus. Images dans `src/assets/`, logo et polices (woff2) dans `public/`, maquettes et palettes dans `docs/reference/`.
+
 Logo, 3 icônes d'énergie, 2 bulles, 3 compagnons (`racoon`, `otter`, `red-panda`) en 5 états chacun (`neutral`, `happy`, `focused`, `tired`, `celebrate`), 200 × 200, `viewBox="0 0 200 200"`, palettes, polices, et les écrans en PNG. Les maquettes sont **uniquement en thème sombre**.
 
 Pas encore fournis : sons, `components.png`, `logo-maskable-512.png`, écrans 05, 07, 08 (spécifiés par écrit dans `docs/screens.md`). Tant que les sons n'existent pas, prévoir l'interface audio avec des sons synthétisés (Web Audio) facilement remplaçables par des fichiers.

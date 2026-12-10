@@ -4,11 +4,11 @@ Retours issus de la lecture du zip `tinypal-assets-v0`. L'utilisateur ne les ref
 
 ## 1. Design
 
-- [ ] **Batterie faible : remplacer le rouge vif** (`#FF383C`) par le **mauve doux `#B69CF0`** (décision validée). Même forme de batterie. Raison : règle « pas de rouge vif » et éviter l'effet feu tricolore qui juge l'énergie basse comme « mauvaise ».
+- [x] **Batterie faible : remplacer le rouge vif** (`#FF383C`) par le **mauve doux `#B69CF0`** (décision validée). Même forme de batterie. Raison : règle « pas de rouge vif » et éviter l'effet feu tricolore qui juge l'énergie basse comme « mauvaise ».
 - [ ] **Retirer le badge « 9+ »** du bouton `Tiroir` (ou le remplacer par un simple point discret). Raison : un compteur qui grossit ressemble à un mur de tâches.
 - [ ] **Bouton `Accueil` / `Vide-cerveau` de la barre du bas** : la couleur bleue pleine signifiait « tu es ici » sur 01 et 02 mais pas sur 03, 04 et 06. Règle retenue : bleu plein = écran courant, sur tous les écrans de la famille accueil (01, 02, 03, 04, 06). Voir `screens.md`.
 - [ ] **Agrandir les boutons** à 48 px de haut minimum (mesure : environ 38 px dans les cartes).
-- [ ] **Ajouter à la palette** les couleurs d'énergie (voir `design-tokens.md`).
+- [x] **Ajouter à la palette** les couleurs d'énergie (voir `design-tokens.md`).
 - [ ] **Bordure de la bulle** : le SVG fourni utilise `#FF8D28`, alors que la palette dit `light/accent/reward = #D9822B`. Garder le SVG (`#FF8D28`) sauf avis contraire de l'utilisateur.
 - [ ] **Écran 09b** : ajouter un indicateur de compagnon sélectionné (anneau d'accent).
 - [ ] **Écran 04** : la barre d'XP doit **monter** du total gagné (+125 en général, voir `screens.md`). La maquette la laisse à 750/1000. Voir `screens.md` pour l'animation.
@@ -26,7 +26,7 @@ Retours issus de la lecture du zip `tinypal-assets-v0`. L'utilisateur ne les ref
 | « Acceuil » (bouton du bas) | « Accueil » |
 | Lorem ipsum (écran 02, sous-titre et bulle) | Voir les textes proposés dans `screens.md` |
 
-## 3. Noms de fichiers à corriger
+## 3. Noms de fichiers à corriger (fait à l'étape 10)
 
 | Actuel | Corrigé |
 |---|---|
@@ -40,7 +40,7 @@ Retours issus de la lecture du zip `tinypal-assets-v0`. L'utilisateur ne les ref
 
 **États des compagnons : garder les noms de l'utilisateur** : `neutral`, `happy`, `focused`, `tired`, `celebrate`, pour les trois animaux (`racoon`, `otter`, `red-panda`).
 
-## 4. Où placer les assets dans le projet
+## 4. Où placer les assets dans le projet (fait à l'étape 10, sauf le logo maskable)
 
 | Asset fourni | Destination |
 |---|---|

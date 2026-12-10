@@ -1,4 +1,5 @@
 import { mount } from 'svelte';
+import './ui/theme';
 import App from './app/App.svelte';
 
 const target = document.getElementById('app');

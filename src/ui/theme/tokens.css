@@ -1,0 +1,71 @@
+/*
+ * Design tokens de TinyPal (docs/design-tokens.md). Thème sombre uniquement en V0.
+ * Les composants n'utilisent QUE ces variables : aucune couleur écrite en dur ailleurs.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Couleurs de base */
+  --color-bg-main: #16181d;
+  --color-bg-card: #21252e;
+  --color-text-main: #eceff4;
+  --color-text-sub: #9aa3b2;
+  --color-accent-main: #7aa2f7;
+  --color-accent-reward: #e0af68;
+
+  /* Couleurs dérivées */
+  --color-button-secondary-bg: #2b2f38;
+  --color-border-subtle: #4a5661;
+  --color-text-on-accent: var(--color-bg-main);
+  --color-xp-track: #2b2f38;
+  --gradient-xp-fill: linear-gradient(90deg, var(--color-accent-main), var(--color-accent-reward));
+
+  /* Bulle du compagnon */
+  --color-bubble-bg: var(--color-accent-reward);
+  --color-bubble-border: #ff8d28;
+  --color-bubble-text: var(--color-bg-main);
+
+  /* Énergie */
+  --color-energy-low: #b69cf0;
+  --color-energy-normal: #ffcc00;
+  --color-energy-high: #34c759;
+
+  /* Typographie */
+  --font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-size-screen-title: 1.5625rem; /* 25 px */
+  --font-size-quest-title: 1.25rem; /* 20 px */
+  --font-size-body: 1rem; /* 16 px */
+  --font-size-caption: 0.84375rem; /* 13,5 px */
+  --font-size-bubble: 0.90625rem; /* 14,5 px */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --line-height-body: 1.4;
+  --line-height-title: 1.2;
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --screen-padding: var(--space-4);
+
+  /* Arrondis */
+  --radius-card: 16px;
+  --radius-button: 14px;
+  --radius-tile: 12px;
+  --radius-bubble: 20px;
+  --radius-pill: 999px;
+
+  /* Tailles */
+  --touch-min: 48px;
+  --companion-header-size: 48px;
+  --companion-card-size: 105px;
+  --xp-bar-height: 6px;
+
+  /* Animations */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-reward: 600ms;
+  --easing-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
