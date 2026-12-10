@@ -159,9 +159,9 @@ Tous les écrans partagent trois zones.
 ### 09a · réglages (maquette : compagnon seulement)
 - En haut : compagnon actuel en grand, bouton secondaire « Changer de compagnon ».
 - Sections ajoutées (proposées), sous le compagnon :
-  - **Sons** : interrupteur « Sons » (activé par défaut) ; curseur de volume (bas par défaut).
+  - **Sons** : interrupteur « Sons » (activé par défaut) ; curseur de volume (30 % par défaut).
   - **Vibrations** : interrupteur (activé par défaut).
-  - **Animations réduites** : interrupteur. Par défaut, suit le réglage du téléphone.
+  - **Animations réduites** : choix à trois positions, « Auto » (suit le réglage du téléphone, par défaut), « Oui », « Non ».
   - **Mes données** : « Exporter une sauvegarde » (fichier JSON), « Importer une sauvegarde » (avec confirmation : « Cela remplacera tes données actuelles. »).
   - **À propos** : numéro de version, « TinyPal est en cours de construction ».
   - **Tout remettre à zéro** : tout en bas, en texte discret, avec confirmation en deux étapes. Texte neutre, pas de rouge.

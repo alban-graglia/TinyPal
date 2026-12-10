@@ -42,7 +42,7 @@ Exemple : une quête de 5 étapes rapporte 5 × 25 + 100 = **225 XP**, soit envi
 
 Règles :
 - **Une seule quête `active`** à la fois. En activer une autre renvoie l'ancienne en `reserve`, **sans perdre les micro-étapes déjà faites**.
-- **Refaire une quête terminée** (`done` → `reserve`) : ses micro-étapes repartent à zéro (`doneAt` vidé, `completedAt` vidé) et elle rapporte de nouveau de l'XP normalement. Les événements passés restent dans le journal. (Décision validée ; le vidage de `completedAt` est une proposition à revoir si besoin.)
+- **Refaire une quête terminée** (`done` → `reserve`) : ses micro-étapes repartent à zéro (`doneAt` vidé, `completedAt` vidé) et elle rapporte de nouveau de l'XP normalement. Les événements passés restent dans le journal. (Décision validée.)
 - **Pas de décochage** : une micro-étape validée ne peut pas être décochée.
 - **Supprimer une micro-étape déjà faite ne retire jamais d'XP** : son événement reste dans le journal.
 - Aucune notion de retard, d'échéance dépassée ou d'expiration.
@@ -98,8 +98,16 @@ Chaque validation écrit **un événement horodaté** et ne le modifie jamais. C
 | `at` | date | heure exacte |
 | `dayKey` | texte `AAAA-MM-JJ` | jour de référence (règle des 4 h) |
 | `xp` | nombre | XP réellement gagnée (0 si plafond atteint) |
-| `critical` | booléen | `true` si coup critique (étapes uniquement) |
-| `questId`, `stepId`, `brainDumpId` | texte ou vide | selon le type |
+
+Chaque type porte **uniquement** ses propres champs (décision validée) :
+
+| Type | Champs en plus |
+|---|---|
+| `step_done` | `questId`, `stepId`, `critical` (booléen, `true` si coup critique) |
+| `quest_done` | `questId` |
+| `braindump_captured` | `brainDumpId` |
+
+Les dates sont stockées en texte ISO (`2026-12-10T16:35:00.000Z`) et une valeur absente vaut `null`.
 
 `xpTotal` peut toujours être **recalculé** en sommant les événements (utile pour vérifier une sauvegarde importée).
 
@@ -111,9 +119,9 @@ Chaque validation écrit **un événement horodaté** et ne le modifie jamais. C
 |---|---|
 | `companion` | `racoon` (`racoon`, `otter`, `red-panda`) |
 | `soundOn` | `true` |
-| `volume` | bas |
+| `volume` | `0.3` (30 %, sur une échelle de 0 à 1) |
 | `hapticsOn` | `true` |
-| `reducedMotion` | suit le réglage du téléphone |
+| `reducedMotion` | `auto` (suit le téléphone) ; autres valeurs : `on` (toujours réduites), `off` (jamais) |
 | `onboardingDone` | `false` |
 
 ## Sauvegarde
