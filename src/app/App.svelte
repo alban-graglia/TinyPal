@@ -23,8 +23,11 @@
 </script>
 
 <main>
-  <Header {companion} {mood} {xpTotal} onDrawer={() => {}} />
-  <Bubble text={bubbleUp} tail="up" duration={0} onDismiss={() => (bubbleUp = null)} />
+  <!-- En-tête et bulle collés : la queue de la bulle touche presque la tuile du compagnon. -->
+  <div>
+    <Header {companion} {mood} {xpTotal} onDrawer={() => {}} />
+    <Bubble text={bubbleUp} tail="up" duration={0} onDismiss={() => (bubbleUp = null)} />
+  </div>
 
   <h1>{t.preview.title}</h1>
 

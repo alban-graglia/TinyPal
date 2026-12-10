@@ -88,12 +88,21 @@
     transform: translateX(-50%);
   }
 
+  /*
+   * Queue en haut : elle pointe vers le centre de la tuile du compagnon de l'en-tête.
+   * Comme sur la maquette 06, la bulle déborde un peu à gauche de la tuile
+   * (--bubble-overhang) pour que la queue ne tombe pas dans le coin arrondi.
+   */
   .up {
-    margin-top: 15px;
+    --bubble-overhang: 12px;
+    /* La queue dépasse de 16 px : la pointe arrive à 2 px sous l'élément du dessus. */
+    margin-top: 18px;
+    margin-left: calc(-1 * var(--bubble-overhang));
   }
 
   .up .tail {
-    left: var(--space-5);
+    /* Centre de la queue = centre de la tuile ; 15px = moitié de la largeur de la queue. */
+    left: calc(var(--companion-header-size) / 2 + var(--bubble-overhang) - 15px);
     top: -16px;
     transform: rotate(180deg);
   }
