@@ -52,17 +52,27 @@
   function draw(now: number) {
     const ctx = canvas?.getContext('2d');
     if (!ctx) return;
-    // Pas plus de 50 ms d'un coup (onglet en arrière-plan) pour éviter les sauts.
-    particles = stepParticles(particles, Math.min(50, now - last));
+    // Entre 0 et 50 ms d'un coup (onglet en arrière-plan, horloges décalées) pour éviter les sauts.
+    particles = stepParticles(particles, Math.max(0, Math.min(50, now - last)));
     last = now;
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     for (const p of particles) {
       ctx.globalAlpha = particleOpacity(p);
       ctx.fillStyle = p.color;
       if (p.shape === 'spark') {
+        // Petit halo lumineux autour de chaque étincelle.
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = p.size * 3;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
+      } else if (p.shape === 'ring') {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.stroke();
       } else {
         ctx.save();
         ctx.translate(p.x, p.y);

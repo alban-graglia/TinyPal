@@ -33,6 +33,7 @@
   {/if}
 {/if}
 
+<!-- Couche des effets (étincelles, confettis) : par-dessus l'écran, ne bloque jamais les taps. -->
 <Effects />
 
 <Toast

@@ -211,8 +211,8 @@ Vibrations : `tap` (léger), `validate` (court), `celebrate` (motif en deux temp
 
 | Moment | Son | Vibration | Effet |
 |---|---|---|---|
-| Idée notée | `capture` | `tap` | petites étincelles |
-| Micro-étape | `step-complete` | `validate` | étincelles depuis le bouton |
+| Idée notée | `capture` | `tap` | anneau + étincelles |
+| Micro-étape | `step-complete` | `validate` | anneau doré + étincelles lumineuses depuis le bouton |
 | Coup critique | `critical` | `celebrate` | grand éclat doré |
 | Quête terminée | `quest-complete` | `celebrate` | confettis |
 | Niveau atteint | `level-up` (0,7 s après le précédent) | `celebrate` | grand éclat doré |

@@ -25,8 +25,24 @@ const base = (kind: BurstOptions['kind'], motion = 1): BurstOptions => ({
 });
 
 describe('effets visuels', () => {
-  it.each(['sparkle', 'critical', 'confetti'] as const)('%s : le bon nombre de particules', (kind) => {
-    expect(createBurst(base(kind))).toHaveLength(PARTICLE_COUNT[kind]);
+  it.each(['sparkle', 'critical'] as const)('%s : un anneau + les étincelles', (kind) => {
+    const burst = createBurst(base(kind));
+    expect(burst).toHaveLength(PARTICLE_COUNT[kind] + 1);
+    expect(burst.filter((p) => p.shape === 'ring')).toHaveLength(1);
+  });
+
+  it('confettis : pas d’anneau', () => {
+    const burst = createBurst(base('confetti'));
+    expect(burst).toHaveLength(PARTICLE_COUNT.confetti);
+    expect(burst.every((p) => p.shape === 'rect')).toBe(true);
+  });
+
+  it('l’anneau grandit, sauf en animations réduites', () => {
+    const ringOf = (motion: number) => createBurst(base('sparkle', motion)).find((p) => p.shape === 'ring')!;
+    const moving = ringOf(1);
+    expect(stepParticles([moving], 200)[0]!.size).toBeGreaterThan(moving.size);
+    const still = ringOf(0);
+    expect(stepParticles([still], 200)[0]!.size).toBe(still.size);
   });
 
   it('le coup critique est plus grand que l’étincelle simple', () => {
@@ -43,12 +59,15 @@ describe('effets visuels', () => {
   });
 
   it('animations réduites : rien ne bouge, les particules s’effacent seulement', () => {
-    const still = createBurst(base('confetti', 0));
-    const later = stepParticles(still, 300);
-    for (const [i, p] of later.entries()) {
-      expect(p.x).toBe(still[i]!.x);
-      expect(p.y).toBe(still[i]!.y);
-      expect(p.angle).toBe(still[i]!.angle);
+    for (const kind of ['sparkle', 'critical', 'confetti'] as const) {
+      const still = createBurst(base(kind, 0));
+      const later = stepParticles(still, 300);
+      for (const [i, p] of later.entries()) {
+        expect(p.x).toBe(still[i]!.x);
+        expect(p.y).toBe(still[i]!.y);
+        expect(p.angle).toBe(still[i]!.angle);
+        expect(p.size).toBe(still[i]!.size);
+      }
     }
   });
 
@@ -60,7 +79,7 @@ describe('effets visuels', () => {
   });
 
   it('opacité : pleine au début, s’efface sur la fin', () => {
-    const [p] = createBurst(base('sparkle'));
+    const p = createBurst(base('sparkle')).find((x) => x.shape === 'spark');
     expect(particleOpacity({ ...p!, age: 0 })).toBe(1);
     expect(particleOpacity({ ...p!, age: p!.life * 0.75 })).toBeCloseTo(0.5);
     expect(particleOpacity({ ...p!, age: p!.life })).toBe(0);
