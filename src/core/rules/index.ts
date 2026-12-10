@@ -15,3 +15,16 @@ export {
 } from './questStatus';
 export type { DrawResult } from './draw';
 export { energyFits, drawCandidates, drawQuest } from './draw';
+export type { TextRefusal } from './limits';
+export {
+  QUEST_TITLE_MAX,
+  STEP_TEXT_MAX,
+  BRAINDUMP_TEXT_MAX,
+  MAX_STEPS,
+  textLength,
+  cleanQuestTitle,
+  cleanStepText,
+  cleanBrainDumpText,
+} from './limits';
+export type { BackupRefusal, ValidatedBackup } from './backup';
+export { createBackup, validateBackup } from './backup';

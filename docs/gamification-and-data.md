@@ -78,8 +78,10 @@ Le générateur aléatoire est **injectable** (pour les tests).
 | Champ | Type |
 |---|---|
 | `id` | texte unique |
-| `text` | texte court |
+| `text` | texte court, 1 à 120 caractères |
 | `doneAt` | date ou vide (horodatage de validation) |
+
+Pour tous les textes saisis (titre, étape, idée), les espaces autour sont retirés avant de vérifier la longueur : un texte fait d'espaces seulement compte comme vide. Un emoji compte pour un caractère.
 
 ### BrainDump (vide-cerveau)
 | Champ | Type | Remarque |
@@ -130,6 +132,9 @@ Les dates sont stockées en texte ISO (`2026-12-10T16:35:00.000Z`) et une valeur
 
 - **Export** : un fichier JSON contenant `schemaVersion`, la date d'export, les quêtes, les vide-cerveaux, les événements, la progression et les réglages.
 - **Import** : valider le format et la version avant d'écrire quoi que ce soit ; demander une confirmation (« Cela remplacera tes données actuelles. ») ; en cas de fichier invalide, ne rien modifier et afficher un message neutre.
+- **Version du format** : `schemaVersion` vaut `1`. Un fichier d'une version inconnue (par exemple venant d'une version future de l'appli) est refusé sans rien modifier.
+- **Vérification complète avant écriture** : chaque quête, étape, idée et événement est vérifié (types, limites, dates), ainsi que l'absence d'identifiants en double et de plusieurs quêtes actives. Les champs inconnus sont ignorés.
+- **Réglages** : un réglage absent du fichier prend sa valeur par défaut ; un réglage présent mais invalide fait refuser le fichier.
 - **Écart d'XP à l'import** : si le `xpTotal` du fichier ne correspond pas à la somme des événements, on garde la **somme des événements** (décision validée).
 - Aucun serveur, aucun compte : les données restent sur l'appareil de l'utilisateur.
 

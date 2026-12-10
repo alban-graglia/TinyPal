@@ -11,3 +11,5 @@ export type {
 export type { Progress } from './progress';
 export type { CompanionId, CompanionMood, ReducedMotion, Settings } from './settings';
 export { DEFAULT_SETTINGS } from './settings';
+export type { AppData, BackupFile } from './backup';
+export { BACKUP_SCHEMA_VERSION } from './backup';
