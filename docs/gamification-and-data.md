@@ -27,7 +27,7 @@ Exemple : une quête de 5 étapes rapporte 5 × 25 + 100 = **225 XP**, soit envi
 - Quand une validation fait franchir un niveau : animation de la barre jusqu'à 100 %, puis départ du niveau suivant, bulle « Niveau N atteint ! », son `level-up`.
 
 ### Jour de référence
-`jourClé` = date locale de `(maintenant − 4 heures)`. Une validation à 2 h du matin compte pour la veille. Ce calcul est fait dans `core/gamification`, jamais dans l'interface.
+`jourClé` = date locale du moment, sauf si l'heure **affichée sur la montre** est avant 4 h : on prend alors la veille. Une validation à 2 h du matin compte pour la veille. On ne retire pas « 4 heures réelles » : le jour du passage à l'heure d'été (nuit de 23 heures), 4 h 30 tomberait à tort sur la veille. Ce calcul est fait dans `core/gamification`, jamais dans l'interface.
 
 ## Quêtes
 
