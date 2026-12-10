@@ -24,6 +24,7 @@ import {
   type StepValidationOutcome,
   type XpGain,
 } from '../data/actions';
+import { backupFileName, checkBackupJson, exportBackupJson, importBackupJson, resetAllData } from '../data/backup';
 import { getDb, type TinyPalDb } from '../data/db';
 import { repositories, type Repositories } from '../data/repositories';
 import { applyReducedMotion } from '../ui/theme';
@@ -45,9 +46,11 @@ export class AppStore {
 
   /** Hasard du tirage (remplaçable dans les tests). */
   private readonly rng: Rng;
+  private readonly db: TinyPalDb;
 
   constructor(db: TinyPalDb, rng: Rng = Math.random) {
     this.rng = rng;
+    this.db = db;
     this.actions = createActions(db, { rng });
     this.repos = repositories(db);
   }
@@ -167,6 +170,31 @@ export class AppStore {
 
   deleteIdeaForGood(ideaId: string) {
     return this.run(() => this.actions.deleteIdeaForGood(ideaId));
+  }
+
+  // --- Réglages : sauvegarde et remise à zéro ------------------------------
+
+  /** Contenu et nom du fichier de sauvegarde à télécharger. */
+  async exportBackup(now = new Date()): Promise<{ fileName: string; json: string }> {
+    return { fileName: backupFileName(now), json: await exportBackupJson(this.db, now) };
+  }
+
+  /** Vérifie un fichier avant de demander confirmation (rien n'est écrit). */
+  checkBackup(text: string) {
+    return checkBackupJson(text);
+  }
+
+  /** Remplace toutes les données par celles du fichier (après confirmation). */
+  async importBackup(text: string) {
+    const result = await importBackupJson(this.db, text);
+    await this.refresh();
+    return result;
+  }
+
+  /** « Tout remettre à zéro » (après la double confirmation). */
+  async resetAll(): Promise<void> {
+    await resetAllData(this.db);
+    await this.refresh();
   }
 
   async updateSettings(changes: Partial<Settings>): Promise<void> {

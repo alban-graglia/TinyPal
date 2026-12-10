@@ -178,9 +178,17 @@ Tous les écrans partagent trois zones.
 ### 09b · choix du compagnon [maquette]
 - Grand aperçu du compagnon survolé, bouton « Valider », puis les trois compagnons en dessous.
 - **À ajouter** : indiquer clairement lequel est sélectionné (anneau d'accent autour de la tuile).
-- Noms proposés (à confirmer par l'utilisateur) : « Raton », « Loutre », « Panda roux ».
+- Noms (décision validée) : « Raton », « Loutre », « Panda roux ».
 - Le choix est modifiable à tout moment, sans coût, et conserve l'XP.
 - Pendant la sélection, l'aperçu change avec une petite animation (le compagnon saute légèrement) et passe en `happy` au moment de valider.
+
+### Implémentation (étape 17)
+- 09a et 09b sont un seul écran : « Changer de compagnon » affiche le choix (titre « Changer de compagnon »), le bouton retour revient aux réglages.
+- Volume par pas de 10 %, enregistré quand on lâche le curseur ; grisé quand les sons sont coupés.
+- Import : le fichier est vérifié **avant** la question ; un fichier abîmé affiche directement « Ce fichier ne ressemble pas à une sauvegarde TinyPal. Rien n'a été modifié. »
+- Import et remise à zéro : le bouton principal est toujours celui qui garde les données (« Garder mes données », « Non, garder »).
+- Après « Tout remettre à zéro » : retour à l'accueil de première ouverture (01).
+- Numéro de version : celui de `package.json` (0.1.0 pour la V0).
 
 ---
 

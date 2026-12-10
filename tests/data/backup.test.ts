@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_SETTINGS } from '../../src/core/models';
 import type { Result } from '../../src/core/rules';
 import { createActions } from '../../src/data/actions';
 import {
   backupFileName,
+  checkBackupJson,
   exportBackupJson,
   importBackupJson,
   readAppData,
+  resetAllData,
 } from '../../src/data/backup';
 import { fixedRng, local, sequentialIds } from '../core/helpers';
 import { freshDb } from './helpers';
@@ -125,5 +128,33 @@ describe('XP à l’import', () => {
 describe('nom du fichier', () => {
   it('contient la date du jour', () => {
     expect(backupFileName(local(2026, 3, 5, 9))).toBe('tinypal-sauvegarde-2026-03-05.json');
+  });
+});
+
+describe('vérification avant import', () => {
+  it('un fichier valable est accepté sans rien écrire', async () => {
+    const db = await populatedDb();
+    const text = await exportBackupJson(db, NOW);
+    const { db: empty } = freshDb();
+    expect(checkBackupJson(text).ok).toBe(true);
+    expect((await readAppData(empty)).quests).toEqual([]);
+  });
+
+  it('un fichier abîmé est refusé', () => {
+    expect(checkBackupJson('pas du JSON')).toEqual({ ok: false, reason: 'invalid_json' });
+    expect(checkBackupJson('{"schemaVersion":2}')).toEqual({ ok: false, reason: 'unsupported_version' });
+  });
+});
+
+describe('tout remettre à zéro', () => {
+  it('efface tout : quêtes, idées, journal, XP et réglages', async () => {
+    const db = await populatedDb();
+    await resetAllData(db);
+    const data = await readAppData(db);
+    expect(data.quests).toEqual([]);
+    expect(data.brainDumps).toEqual([]);
+    expect(data.events).toEqual([]);
+    expect(data.progress.xpTotal).toBe(0);
+    expect(data.settings).toEqual(DEFAULT_SETTINGS);
   });
 });

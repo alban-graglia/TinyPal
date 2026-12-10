@@ -6,7 +6,7 @@
   import EditorScreen from '../ui/screens/editor/EditorScreen.svelte';
   import PickScreen from '../ui/screens/pick/PickScreen.svelte';
   import DrawerScreen from '../ui/screens/drawer/DrawerScreen.svelte';
-  import ComingSoonScreen from '../ui/screens/placeholder/ComingSoonScreen.svelte';
+  import SettingsScreen from '../ui/screens/settings/SettingsScreen.svelte';
   import { nav } from './navigation.svelte';
   import { store } from './store.svelte';
   import { hideToast, toastState } from './toast.svelte';
@@ -26,7 +26,7 @@
   {:else if nav.screen === 'drawer'}
     <DrawerScreen />
   {:else}
-    <ComingSoonScreen screen={nav.screen} />
+    <SettingsScreen />
   {/if}
 {/if}
 

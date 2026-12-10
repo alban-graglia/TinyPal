@@ -6,6 +6,7 @@ import {
   validateBackup,
   type BackupRefusal,
   type Result,
+  type ValidatedBackup,
 } from '../../core/rules';
 import type { TinyPalDb } from '../db';
 import { repositories } from '../repositories';
@@ -43,6 +44,27 @@ export interface ImportOutcome {
 }
 
 /**
+ * Vérifie un fichier de sauvegarde sans rien écrire
+ * (pour ne demander « Cela remplacera tes données actuelles. » que si le fichier est valable).
+ */
+export function checkBackupJson(text: string): Result<ValidatedBackup, ImportRefusal> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return refuse('invalid_json');
+  }
+  return validateBackup(parsed);
+}
+
+/** « Tout remettre à zéro » : efface quêtes, idées, journal, XP et réglages, en une seule fois. */
+export async function resetAllData(db: TinyPalDb): Promise<void> {
+  await db.transaction('rw', [db.quests, db.brainDumps, db.events, db.meta], async () => {
+    await Promise.all([db.quests.clear(), db.brainDumps.clear(), db.events.clear(), db.meta.clear()]);
+  });
+}
+
+/**
  * Remplace toutes les données par celles d'un fichier de sauvegarde.
  * Le fichier est entièrement vérifié avant d'écrire quoi que ce soit ;
  * le remplacement se fait en une seule transaction (tout ou rien).
@@ -52,13 +74,7 @@ export async function importBackupJson(
   db: TinyPalDb,
   text: string,
 ): Promise<Result<ImportOutcome, ImportRefusal>> {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    return refuse('invalid_json');
-  }
-  const validated = validateBackup(parsed);
+  const validated = checkBackupJson(text);
   if (!validated.ok) return validated;
   const { data, xpCorrected } = validated.value;
 

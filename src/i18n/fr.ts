@@ -183,6 +183,7 @@ export const fr = {
     validate: 'Valider',
     sounds: 'Sons',
     volume: 'Volume',
+    volumePercent: (n: number) => `${n} %`,
     vibrations: 'Vibrations',
     reducedMotion: 'Animations réduites',
     reducedMotionAuto: 'Auto',
@@ -204,26 +205,6 @@ export const fr = {
     resetConfirm2: 'Vraiment tout ? Quêtes, idées, XP et réglages.',
     resetConfirmButton: 'Oui, tout effacer',
     resetCancel: 'Non, garder',
-  },
-
-  /** Écrans pas encore construits (remplacés au fil des étapes 13 à 17). */
-  comingSoon: {
-    title: {
-      settings: 'Réglages',
-    },
-    text: 'Cet écran arrive bientôt.',
-  },
-
-  /** Outils de développement, visibles seulement avec « bun run dev ». */
-  dev: {
-    seed: 'Ajouter 3 quêtes d’exemple',
-    seedStart: 'Ajouter une quête d’exemple et la commencer',
-    seedDone: 'Quêtes d’exemple ajoutées.',
-    samples: [
-      { title: 'Ranger mon bureau', energy: 'low', durationMin: 10, steps: ['Vider la tasse', 'Ranger les stylos', 'Passer un coup de chiffon'] },
-      { title: 'Appeler le dentiste', energy: 'normal', durationMin: 5, steps: [] },
-      { title: 'Préparer la lessive', energy: 'high', durationMin: 25, steps: ['Trier le linge', 'Lancer la machine'] },
-    ],
   },
 } as const;
 

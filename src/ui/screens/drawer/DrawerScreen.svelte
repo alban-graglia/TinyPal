@@ -15,6 +15,7 @@
   import ConfirmDialog from '../../components/ConfirmDialog.svelte';
   import EnergyIcon from '../../components/EnergyIcon.svelte';
   import { relativeDay } from '../../relativeDay';
+  import SubScreen from '../SubScreen.svelte';
   import IdeaTextDialog from './IdeaTextDialog.svelte';
 
   let tab = $state<'quests' | 'ideas'>(lastTab);
@@ -175,11 +176,7 @@
   </li>
 {/snippet}
 
-<div class="screen">
-  <header class="top">
-    <button class="back" aria-label={t.common.back} onclick={back}>←</button>
-    <h1>{t.drawer.title}</h1>
-  </header>
+<SubScreen title={t.drawer.title} onBack={back}>
 
   <div class="tabs" role="tablist">
     <button
@@ -260,7 +257,7 @@
       {/if}
     {/if}
   </div>
-</div>
+</SubScreen>
 
 <ActionSheet title={sheetTitle} actions={sheetActions} onClose={close} />
 
@@ -277,40 +274,6 @@
 <IdeaTextDialog initial={editingIdea?.text ?? null} onSave={saveIdeaText} onCancel={() => (editingIdea = null)} />
 
 <style>
-  .screen {
-    min-height: 100dvh;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: calc(var(--screen-padding) + env(safe-area-inset-top)) var(--screen-padding)
-      calc(var(--screen-padding) + env(safe-area-inset-bottom));
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .top {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .back {
-    width: var(--touch-min);
-    height: var(--touch-min);
-    flex-shrink: 0;
-    background: none;
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-button);
-    color: var(--color-text-main);
-    font-size: var(--font-size-quest-title);
-    cursor: pointer;
-  }
-
-  h1 {
-    font-size: var(--font-size-screen-title);
-    font-weight: var(--font-weight-bold);
-  }
-
   .tabs {
     display: flex;
     gap: var(--space-1);

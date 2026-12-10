@@ -150,4 +150,33 @@ describe('état de l’appli', () => {
     await store.undoArchiveQuest(before);
     expect(store.quests[0]).toEqual(before);
   });
+
+  it('réglages : export puis import redonne les mêmes données', async () => {
+    const store = newStore();
+    await store.refresh();
+    await store.createQuest({ title: 'Garder ça' }, false);
+    await store.updateSettings({ companion: 'otter' });
+    const { fileName, json } = await store.exportBackup(new Date(2026, 11, 10));
+    expect(fileName).toBe('tinypal-sauvegarde-2026-12-10.json');
+
+    const other = newStore();
+    await other.refresh();
+    expect(other.checkBackup(json).ok).toBe(true);
+    expect((await other.importBackup(json)).ok).toBe(true);
+    expect(other.quests.map((q) => q.title)).toEqual(['Garder ça']);
+    expect(other.companion).toBe('otter');
+  });
+
+  it('réglages : tout remettre à zéro ramène à la première ouverture', async () => {
+    const store = newStore();
+    await store.refresh();
+    await store.createQuest({ title: 'Q', steps: ['A'] }, true);
+    await store.validateStep(store.activeQuest!.id, store.activeQuest!.steps[0]!.id);
+    await store.captureIdea('idée');
+    await store.resetAll();
+    expect(store.quests).toEqual([]);
+    expect(store.brainDumps).toEqual([]);
+    expect(store.xpTotal).toBe(0);
+    expect(store.settings.onboardingDone).toBe(false);
+  });
 });
