@@ -1,0 +1,189 @@
+# Écrans de la V0
+
+Les maquettes PNG sont dans `tinypal-assets/screens/` (thème sombre uniquement). Ce document donne, pour chaque écran, l'**intention**, les **états**, les **textes français** (corrigés), les **actions** et les **animations**.
+
+Légende : **[maquette]** = écran dessiné par l'utilisateur. **[proposé]** = écran non dessiné, spécifié ici dans le style des maquettes, à valider par l'utilisateur.
+
+## Structure commune
+
+Tous les écrans partagent trois zones.
+
+1. **En-tête**
+   - À gauche : tuile avec le **compagnon** (son état change selon l'écran), puis `Niv. N`, la barre d'XP du niveau en cours et `xp/1000 XP`.
+   - À droite : bouton contour `Tiroir`, **sans badge de compteur** (voir `corrections.md`).
+2. **Carte centrale** : le seul contenu de l'écran. Elle est centrée verticalement.
+3. **Barre du bas** : deux boutons, `Vide-cerveau` et `Accueil`. Règle proposée : le bouton bleu plein indique **l'écran où l'on se trouve** (`Accueil` sur 01, 02, 03, 04 et 06 ; `Vide-cerveau` sur 05). L'autre est en gris.
+
+**Bulle du compagnon** : bulle orange avec queue, réservée aux messages courts d'encouragement. Elle pointe vers le compagnon qui parle : celui de la carte (écran 01 et 02) ou celui de l'en-tête (autres écrans). Maximum deux lignes. Une bulle disparaît seule après environ 4 secondes ou au prochain tap.
+
+**État du compagnon dans l'en-tête** : `neutral` par défaut, `focused` quand une quête est active, `celebrate` sur la fin de quête, `happy` après une capture ou une validation.
+
+---
+
+## 01 · home-first-use [maquette]
+
+- **Intention** : première ouverture. Accueillir sans submerger. Une seule action possible.
+- **Compagnon** : `neutral`, dans la carte. En-tête : `Niv. 0`, `0/1000 XP`, barre vide.
+- **Bulle** : « Bienvenue sur TinyPal »
+- **Titre** : « On commence ? »
+- **Sous-titre** : « Crée ta première quête et laisse TinyPal t'aider à mieux t'organiser au quotidien ^^ »
+- **Bouton principal** : « Créer ma première quête » → écran 07 (mode minimal)
+- **Tiroir** : `0`. Ne pas afficher de pastille.
+- **Après la première quête créée**, cet écran ne réapparaît plus. Ensuite, l'accueil dépend de l'état (02, 03 ou 04).
+
+## 02 · home-no-quest [maquette, textes à finaliser]
+
+- **Intention** : aucune quête active. Inviter doucement à en piocher une, sans pression.
+- **Compagnon** : `neutral`.
+- **Titre** : « Qu'est-ce qu'on fait maintenant ? » (la maquette garde « On commence ? », au choix de l'utilisateur)
+- **Sous-titre** (remplace le lorem ipsum) : « Pioche une quête selon ton énergie, ou crée-en une nouvelle. »
+- **Bulle** (variante 02a-chat, remplace le lorem ipsum), une phrase au hasard parmi :
+  - « Un petit pas suffit pour démarrer. »
+  - « Prêt quand tu l'es. »
+  - « On y va à ton rythme. »
+- **Boutons** : « Piocher une quête » (principal) → écran 06 ; « Créer une nouvelle quête » (secondaire) → écran 07.
+- **Cas réserve vide** : le bouton « Piocher une quête » est remplacé par « Créer ma première quête de la journée », et le sous-titre devient « Ta réserve est vide, c'est le moment d'en créer une. »
+
+## 03 · home-quest-active [maquette]
+
+- **Intention** : en 3 secondes, savoir quelle est la prochaine micro-étape, et pouvoir la valider d'un tap.
+- **Compagnon** : `focused` dans l'en-tête.
+- **Carte** :
+  - Pastille d'énergie (icône + libellé) à gauche, durée à droite : « ~ 10 min » (5, 10 ou 25 min, ou rien si non renseignée).
+  - Titre de la quête.
+  - « Étape 2 sur 5 » (masqué si la quête n'a pas de micro-étapes).
+  - Zone centrale : le texte de la micro-étape en cours.
+  - Bouton principal : « Valider cette micro-étape ».
+- **Quête sans micro-étapes** : la zone centrale affiche le titre, et le bouton devient « Terminer cette quête ».
+- **Variante 03b avec bulle** après une validation : « Étape 1 terminée ! +25 XP. Plus que 4 étapes ! » (accord : « terminée »). Si l'étape était un coup critique : « Coup critique de focus ! +50 XP ». Dernière étape : pas de bulle, on enchaîne vers l'écran 04.
+- **Animation à la validation** : la micro-étape se « dépose » (légère translation vers le haut et fondu), la suivante arrive depuis le bas, la barre d'XP monte, courtes étincelles. Son `step-complete`, vibration `validate`. Critique : étincelles dorées plus larges, son `critical`, vibration `celebrate`.
+- **Timer** : en V0, **pas de minuteur actif**. Seule la durée estimée est affichée. Le minuteur doux viendra après.
+- **Mettre de côté** : un petit lien discret « Mettre cette quête de côté » sous la carte, qui la renvoie en réserve sans aucune perte.
+
+## 04 · home-quest-finish [maquette]
+
+- **Intention** : célébrer, sans pression de continuer.
+- **Compagnon** : `celebrate`, dans la carte et dans l'en-tête.
+- **Titre** : « Quête terminée »
+- **Sous-titre** : « Félicitations, tu viens de terminer une quête ! » puis la ligne du **total gagné avec la dernière validation** : `+125 XP` (dernière étape + bonus de quête), `+150 XP` si la dernière étape était un coup critique, `+100 XP` pour une quête sans micro-étapes.
+- **Option** (à valider) : petite ligne « Déjà 2 quêtes aujourd'hui », jamais de message quand le compteur est à zéro.
+- **Boutons** : « Piocher une nouvelle quête » (principal) → 06 ; « Créer une nouvelle quête » (secondaire) → 07.
+- **Animation** : la barre d'XP **monte** du même total (+125, +150 ou +100 ; la maquette ne le montre pas). Confettis légers, son `quest-complete`, vibration `celebrate`. Si le niveau augmente : la bulle indique « Niveau 5 atteint ! » et l'animation de barre passe par 100 % puis repart.
+- Au tap sur un bouton ou après environ 8 secondes sans action, l'écran revient à l'état 02.
+
+## 05 · brain-dump (vide-cerveau) [proposé]
+
+- **Intention** : noter une idée en moins de 2 secondes, sans rien décider d'autre.
+- **Accès** : bouton `Vide-cerveau` de la barre du bas, depuis n'importe quel écran. Le bouton devient bleu.
+- **Compagnon** : `neutral` (en-tête). Aucune carte de quête sur cet écran.
+- **Bulle** : « Vide ta tête, je garde ça pour plus tard. »
+- **Clavier** ouvert automatiquement, curseur dans le champ.
+
+### 05 · état vide
+- Carte avec un seul champ de texte multiligne, hauteur d'environ 4 lignes.
+- Placeholder : « Qu'est-ce qui te passe par la tête ? »
+- Bouton « Noter » : **désactivé** (gris, non cliquable).
+- Aucun autre champ (pas de catégorie, de priorité, de date).
+
+### 05b · état saisie
+- Le texte apparaît. Le bouton « Noter » devient bleu (actif).
+- Aucun compteur de caractères visible. Limite technique : 500 caractères.
+
+### 05c · état capturé
+- Le champ se vide, le compagnon passe en `happy`, la carte affiche une coche douce.
+- Texte : « C'est noté ! » avec, en petit, `+5 XP` (uniquement tant que le plafond de 10 captures récompensées du jour n'est pas atteint ; au-delà, seulement « C'est noté ! »).
+- Après environ 1,2 seconde, la carte revient à l'état vide avec le clavier ouvert, prête pour une autre idée. Bouton secondaire « Terminer » qui revient à l'écran précédent.
+- Son `capture` (très discret), vibration `tap` légère.
+
+## 06 · pick-quest [maquette]
+
+- **Intention** : lever la paralysie du choix. L'énergie du moment filtre, le hasard décide.
+- **Compagnon** : `neutral` (en-tête).
+- **Bulle** : « Choisis ton niveau de batterie du moment, puis pioche une petite quête. »
+- **Carte** :
+  - Libellé : « Mon énergie du moment : »
+  - Trois pastilles : « Batterie faible » / « Mode normal » / « Grosse patate ». L'énergie sélectionnée a une bordure d'accent. Par défaut : « Mode normal ».
+  - **Une seule quête proposée à la fois** (choix de la maquette, garder). Pastille d'énergie et durée, titre.
+  - Boutons : « Sélectionner cette quête » (principal) ; « Repiocher une quête » (secondaire).
+- Règle de tirage : voir `gamification-and-data.md`. Changer d'énergie retire immédiatement la proposition et en pioche une nouvelle.
+- **Aucune quête compatible** : à la place de la proposition, « Rien en réserve pour cette énergie. » avec un bouton « Créer une quête ». S'il n'y a qu'une seule quête compatible, « Repiocher une quête » est masqué.
+- **Sélection** : la quête devient active, retour à l'écran 03. Si une autre quête était active, elle repart en réserve (toast « L'autre quête t'attend en réserve »).
+- **Animation du tirage** : la carte de quête « retourne » rapidement (200 ms) pour donner un effet de tirage. Vibration `tap`.
+
+## 07 · quest-editor [proposé]
+
+- **Intention** : créer ou modifier une quête sans corvée. Un titre suffit.
+- **Accès** : depuis 01, 02, 04, 05c (« Transformer en quête »), et depuis le tiroir (« Modifier »).
+- **Compagnon** : `neutral`. **Bulle** : « Un titre suffit, on affinera plus tard. »
+
+### Mode minimal (par défaut)
+- Un champ « Titre de la quête » (placeholder : « Par exemple : ranger mon bureau »). Maximum 80 caractères.
+- Lien discret « Plus d'options » qui déplie les champs ci-dessous.
+- Boutons : « Commencer maintenant » (principal, actif dès qu'il y a un titre) et « Mettre en réserve » (secondaire).
+
+### Mode complet (après « Plus d'options »)
+- **Énergie** : trois pastilles, `Mode normal` sélectionné par défaut.
+- **Durée** : puces « 5 min », « 10 min », « 25 min », « Pas de durée » (par défaut).
+- **Micro-étapes** : liste de champs courts, bouton « + Ajouter une micro-étape ». Chaque étape peut être supprimée. Recommandation affichée une fois : « Des étapes toutes petites, c'est le secret. » Maximum 10 étapes en V0.
+- **Transformation d'un vide-cerveau** : le titre est prérempli avec le texte de l'idée, et le titre de l'écran devient « Transformer en quête ».
+- **Après la création** : « Commencer maintenant » → écran 03 ; « Mettre en réserve » → retour à l'écran précédent avec un toast « Rangée en réserve ».
+- Le bouton de retour ne perd jamais ce qui a été tapé sans demander : « Garder cette quête en brouillon ? » (oui par défaut).
+
+## 08 · drawer (tiroir) [proposé]
+
+- **Intention** : retrouver ce qu'on a mis de côté, sans que ça ressemble à une liste de choses en retard.
+- **Accès** : bouton `Tiroir` de l'en-tête. Écran plein, bouton retour en haut à gauche, titre « Tiroir ».
+- **Deux onglets** : « Quêtes » et « Vide-cerveaux ». **Pas de compteur sur les onglets.**
+
+### Onglet Quêtes
+- Liste de cartes compactes : icône d'énergie, titre, durée. Tri : en réserve d'abord, puis mises de côté.
+- Puce de statut neutre : « En réserve » ou « Mise de côté » (jamais de rouge, jamais de « en retard »).
+- Un tap ouvre une feuille d'actions : « Commencer », « Modifier », « Mettre de côté » ou « Remettre en réserve », « Archiver ».
+- En bas, une section repliable « Ce que tu as accompli », qui contient les quêtes terminées avec leur date.
+- **Vide** : « Rien dans le tiroir pour l'instant. C'est très bien comme ça. »
+
+### Onglet Vide-cerveaux
+- Liste des idées capturées, plus récentes en haut, avec la date en mots simples (« aujourd'hui », « hier », « la semaine dernière »).
+- Un tap ouvre une feuille d'actions : « Transformer en quête » (principal, ouvre l'écran 07 prérempli), « Modifier le texte », « Archiver ».
+- **Vide** : « Aucune idée en attente. Ta tête est bien rangée. »
+
+### Archivage et suppression
+- Préférer **archiver** (réversible) à supprimer.
+- Après archivage : toast « Rangé. » avec bouton « Annuler » pendant environ 5 secondes.
+- Suppression définitive (seulement depuis les archives) : confirmation « Supprimer pour de bon ? Tu ne pourras pas revenir en arrière. » Boutons « Garder » (principal) et « Supprimer ».
+
+## 09 · settings (réglages) [maquette partielle + proposé]
+
+- **Accès** : depuis le tiroir ou un petit bouton en haut de l'accueil (au choix de l'utilisateur, à valider). Bouton retour en haut à gauche.
+
+### 09a · réglages (maquette : compagnon seulement)
+- En haut : compagnon actuel en grand, bouton secondaire « Changer de compagnon ».
+- Sections ajoutées (proposées), sous le compagnon :
+  - **Sons** : interrupteur « Sons » (activé par défaut) ; curseur de volume (bas par défaut).
+  - **Vibrations** : interrupteur (activé par défaut).
+  - **Animations réduites** : interrupteur. Par défaut, suit le réglage du téléphone.
+  - **Mes données** : « Exporter une sauvegarde » (fichier JSON), « Importer une sauvegarde » (avec confirmation : « Cela remplacera tes données actuelles. »).
+  - **À propos** : numéro de version, « TinyPal est en cours de construction ».
+  - **Tout remettre à zéro** : tout en bas, en texte discret, avec confirmation en deux étapes. Texte neutre, pas de rouge.
+
+### 09b · choix du compagnon [maquette]
+- Grand aperçu du compagnon survolé, bouton « Valider », puis les trois compagnons en dessous.
+- **À ajouter** : indiquer clairement lequel est sélectionné (anneau d'accent autour de la tuile).
+- Noms proposés (à confirmer par l'utilisateur) : « Raton », « Loutre », « Panda roux ».
+- Le choix est modifiable à tout moment, sans coût, et conserve l'XP.
+- Pendant la sélection, l'aperçu change avec une petite animation (le compagnon saute légèrement) et passe en `happy` au moment de valider.
+
+---
+
+## Sons et haptique à prévoir
+
+| Identifiant | Quand | Intention |
+|---|---|---|
+| `capture` | Idée notée | Très discret, quasi imperceptible |
+| `step-complete` | Micro-étape validée | Court, net, satisfaisant |
+| `critical` | Coup critique | Plus brillant et plus aigu que `step-complete` |
+| `quest-complete` | Quête terminée | Petite fanfare douce |
+| `level-up` | Niveau supérieur | Montée en trois notes |
+| `timer-end` | Fin de minuteur (plus tard) | Doux, jamais strident |
+
+Vibrations : `tap` (léger), `validate` (court), `celebrate` (motif en deux temps). Toutes désactivables dans les réglages.
