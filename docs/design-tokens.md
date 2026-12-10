@@ -20,7 +20,7 @@ Valeurs dérivées observées sur les maquettes **(mesuré)** :
 | Token | Valeur | Usage |
 |---|---|---|
 | `button.secondary.bg` | `#2B2F38` | Fond des boutons secondaires dans les cartes |
-| `border.subtle` | `#323943` | Bordure fine des cartes et boutons secondaires |
+| `border.subtle` | `#4A5661` | Bordure fine des cartes et boutons secondaires (décision validée ; `#323943`, mesuré sur les PNG, abandonné) |
 | `text.onAccent` | `#16181D` | Texte sur bouton bleu plein (utiliser `bg.main`) |
 | `xp.bar.track` | `#2B2F38` | Fond de la barre d'XP |
 | `xp.bar.fill` | dégradé `#7AA2F7` → `#E0AF68` | Remplissage de la barre d'XP, de gauche à droite |
@@ -36,7 +36,7 @@ Valeurs dérivées observées sur les maquettes **(mesuré)** :
 | `accent.main` | `#4F7CAC` |
 | `accent.reward` | `#D9822B` |
 
-Dans les maquettes sombres, l'utilisateur indique que deux couleurs du thème clair sont utilisées en petite quantité : la **bordure** (`light/text/sub`) et la **bordure de la bulle** (`light/accent/reward`). À l'implémentation : bordure de carte = `#4A5661` environ **(mesuré)**, bordure de bulle = orange du SVG fourni (`#FF8D28`, voir `corrections.md` car cela diffère de `#D9822B`).
+Dans les maquettes sombres, l'utilisateur indique que deux couleurs du thème clair sont utilisées en petite quantité : la **bordure** (`light/text/sub`) et la **bordure de la bulle** (`light/accent/reward`). À l'implémentation : bordure de carte = `#4A5661` (token `border.subtle`), bordure de bulle = orange du SVG fourni (`#FF8D28`, voir `corrections.md` car cela diffère de `#D9822B`).
 
 ## Couleurs d'énergie
 
@@ -44,13 +44,13 @@ Dans les maquettes sombres, l'utilisateur indique que deux couleurs du thème cl
 |---|---|---|
 | Grosse patate (`high`) | `#34C759` | Conservée |
 | Mode normal (`normal`) | `#FFCC00` | Conservée |
-| Batterie faible (`low`) | `#FF383C` | **À remplacer** : rouge vif interdit. Proposition : bleu-lavande doux `#8E9BE8`, à valider par l'utilisateur |
+| Batterie faible (`low`) | **`#B69CF0`** (mauve doux) | Remplace le rouge `#FF383C` (rouge vif interdit). Décision validée : le bleu-lavande `#8E9BE8` se confondait avec le bleu de sélection `#7AA2F7` |
 
 Ces trois couleurs doivent être ajoutées à la palette en tokens `energy.low`, `energy.normal`, `energy.high`. Les icônes SVG d'énergie utilisent des couleurs en dur : les recolorer via les tokens à l'intégration.
 
 ## Typographie
 
-- **Police** : Atkinson Hyperlegible, fournie en `.ttf` (Regular, Bold, Italic, BoldItalic) avec sa licence OFL. La convertir en **`.woff2`** et l'héberger dans `public/fonts/`. Pas de CDN.
+- **Police** : Atkinson Hyperlegible, fournie en `.ttf` (Regular, Bold, Italic, BoldItalic) avec sa licence OFL. La convertir en **`.woff2`** et l'héberger dans `public/fonts/`. Pas de CDN. Conversion faite une seule fois avec `bunx wawoff2` (outil non ajouté au projet, décision validée).
 - Pile de secours : `system-ui, sans-serif`.
 - Chiffres : la police affiche un zéro barré (`0`), c'est voulu et utile pour l'XP.
 

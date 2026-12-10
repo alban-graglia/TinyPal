@@ -4,7 +4,7 @@ Retours issus de la lecture du zip `tinypal-assets-v0`. L'utilisateur ne les ref
 
 ## 1. Design
 
-- [ ] **Batterie faible : remplacer le rouge vif** (`#FF383C`) par une teinte douce (proposition : bleu-lavande `#8E9BE8`, à valider). Même forme de batterie. Raison : règle « pas de rouge vif » et éviter l'effet feu tricolore qui juge l'énergie basse comme « mauvaise ».
+- [ ] **Batterie faible : remplacer le rouge vif** (`#FF383C`) par le **mauve doux `#B69CF0`** (décision validée). Même forme de batterie. Raison : règle « pas de rouge vif » et éviter l'effet feu tricolore qui juge l'énergie basse comme « mauvaise ».
 - [ ] **Retirer le badge « 9+ »** du bouton `Tiroir` (ou le remplacer par un simple point discret). Raison : un compteur qui grossit ressemble à un mur de tâches.
 - [ ] **Bouton `Accueil` / `Vide-cerveau` de la barre du bas** : la couleur bleue pleine signifiait « tu es ici » sur 01 et 02 mais pas sur 03, 04 et 06. Règle retenue : bleu plein = écran courant, sur tous les écrans de la famille accueil (01, 02, 03, 04, 06). Voir `screens.md`.
 - [ ] **Agrandir les boutons** à 48 px de haut minimum (mesure : environ 38 px dans les cartes).
