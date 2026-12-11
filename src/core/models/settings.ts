@@ -1,5 +1,5 @@
 /** Les trois compagnons disponibles. */
-export type CompanionId = 'racoon' | 'otter' | 'red-panda';
+export type CompanionId = 'raccoon' | 'otter' | 'red-panda';
 
 /** Les cinq humeurs dessinées pour chaque compagnon. */
 export type CompanionMood = 'neutral' | 'happy' | 'focused' | 'tired' | 'celebrate';
@@ -26,7 +26,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
-  companion: 'racoon',
+  companion: 'raccoon',
   soundOn: true,
   volume: 0.3,
   hapticsOn: true,
@@ -34,3 +34,17 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   onboardingDone: false,
   stepsTipSeen: false,
 });
+
+/**
+ * Anciens noms de compagnons, encore présents chez les personnes qui ont utilisé une version précédente
+ * (dans la base du téléphone ou dans un fichier de sauvegarde). Ils sont convertis vers le nom actuel.
+ * - 1.0.0 : « racoon » (faute d'orthographe), devenu « raccoon » en 1.0.1.
+ */
+const LEGACY_COMPANION_IDS: Readonly<Record<string, CompanionId>> = { racoon: 'raccoon' };
+
+/** Remplace un ancien nom de compagnon par le nom actuel ; toute autre valeur est rendue telle quelle. */
+export function upgradeCompanionId(value: unknown): unknown {
+  return typeof value === 'string' && Object.hasOwn(LEGACY_COMPANION_IDS, value)
+    ? LEGACY_COMPANION_IDS[value]
+    : value;
+}

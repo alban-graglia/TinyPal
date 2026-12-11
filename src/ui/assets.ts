@@ -17,7 +17,7 @@ const energySvgs = import.meta.glob<string>('../assets/energy/*.svg', {
   import: 'default',
 });
 
-export const COMPANIONS: readonly CompanionId[] = ['racoon', 'otter', 'red-panda'];
+export const COMPANIONS: readonly CompanionId[] = ['raccoon', 'otter', 'red-panda'];
 export const MOODS: readonly CompanionMood[] = ['neutral', 'happy', 'focused', 'tired', 'celebrate'];
 export const ENERGIES: readonly Energy[] = ['low', 'normal', 'high'];
 

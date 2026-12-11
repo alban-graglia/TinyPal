@@ -15,6 +15,7 @@ import {
   type ReducedMotion,
   type Settings,
   type Step,
+  upgradeCompanionId,
 } from '../models';
 import {
   BRAINDUMP_TEXT_MAX,
@@ -128,7 +129,7 @@ const isEnergy = oneOf<Energy>(['low', 'normal', 'high']);
 const isQuestStatus = oneOf<QuestStatus>(['active', 'reserve', 'aside', 'done', 'archived']);
 const isDuration = oneOf<DurationMin>([5, 10, 25]);
 const isBrainDumpState = oneOf<BrainDumpState>(['inbox', 'converted', 'archived']);
-const isCompanion = oneOf<CompanionId>(['racoon', 'otter', 'red-panda']);
+const isCompanion = oneOf<CompanionId>(['raccoon', 'otter', 'red-panda']);
 const isReducedMotion = oneOf<ReducedMotion>(['auto', 'on', 'off']);
 const isDayKey = (v: unknown): v is string =>
   typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -225,9 +226,11 @@ function parseEvent(v: unknown): GameEvent | null {
 function parseSettings(v: unknown): Settings | null {
   if (v === undefined) return { ...DEFAULT_SETTINGS };
   if (!isObject(v)) return null;
+  // Sauvegarde d'une version précédente : ancien nom de compagnon converti (ex. « racoon » de la 1.0.0).
+  const raw: Obj = { ...v, companion: upgradeCompanionId(v.companion) };
 
   const pick = <T>(key: keyof Settings, valid: (x: unknown) => x is T): T | null => {
-    const value = v[key];
+    const value = raw[key];
     if (value === undefined) return DEFAULT_SETTINGS[key] as T;
     return valid(value) ? value : null;
   };

@@ -180,6 +180,11 @@ describe('import : tolérance', () => {
     expect(r2.ok && r2.value.data.settings).toEqual({ ...DEFAULT_SETTINGS, companion: 'red-panda' });
   });
 
+  it('une sauvegarde de la 1.0.0 avec le raton (« racoon ») est acceptée et corrigée', () => {
+    const r = validateBackup({ ...valid(), settings: { ...DEFAULT_SETTINGS, companion: 'racoon' } });
+    expect(r.ok && r.value.data.settings.companion).toBe('raccoon');
+  });
+
   it('les champs inconnus sont ignorés, pas recopiés', () => {
     const base = valid();
     const quests = (base.quests as Record<string, unknown>[]).map((q) => ({ ...q, pirate: 'arr' }));

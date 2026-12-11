@@ -1,5 +1,13 @@
 import Dexie, { type Table } from 'dexie';
-import type { BrainDump, GameEvent, Progress, Quest, Settings } from '../core/models';
+import {
+  upgradeCompanionId,
+  type BrainDump,
+  type CompanionId,
+  type GameEvent,
+  type Progress,
+  type Quest,
+  type Settings,
+} from '../core/models';
 
 /** Une ligne de la table `meta` : petites données uniques (progression, réglages). */
 export type MetaRow =
@@ -27,6 +35,15 @@ export class TinyPalDb extends Dexie {
       events: 'id, dayKey, type, at',
       meta: 'key',
     });
+    // 1.0.1 : le compagnon « racoon » devient « raccoon » (faute d'orthographe corrigée). Mêmes tables.
+    this.version(2).upgrade((tx) =>
+      tx
+        .table<MetaRow, MetaKey>('meta')
+        .toCollection()
+        .modify((row) => {
+          if (row.key === 'settings') row.value.companion = upgradeCompanionId(row.value.companion) as CompanionId;
+        }),
+    );
   }
 }
 

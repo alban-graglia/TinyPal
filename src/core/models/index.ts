@@ -10,6 +10,6 @@ export type {
 } from './gameEvent';
 export type { Progress } from './progress';
 export type { CompanionId, CompanionMood, ReducedMotion, Settings } from './settings';
-export { DEFAULT_SETTINGS } from './settings';
+export { DEFAULT_SETTINGS, upgradeCompanionId } from './settings';
 export type { AppData, BackupFile } from './backup';
 export { BACKUP_SCHEMA_VERSION } from './backup';

@@ -38,7 +38,9 @@ Retours issus de la lecture du zip `tinypal-assets-v0`. L'utilisateur ne les ref
 | `design-system/colors-themes/colors-theme-dark.png` | inchangé |
 | `design-system/typography/*.ttf` | convertir en `.woff2` pour `public/fonts/` |
 
-**États des compagnons : garder les noms de l'utilisateur** : `neutral`, `happy`, `focused`, `tired`, `celebrate`, pour les trois animaux (`racoon`, `otter`, `red-panda`).
+**États des compagnons : garder les noms de l'utilisateur** : `neutral`, `happy`, `focused`, `tired`, `celebrate`, pour les trois animaux (`raccoon`, `otter`, `red-panda`).
+
+**1.0.1 : `racoon` devient `raccoon`** (faute d'orthographe corrigée par l'utilisateur, dossier et fichiers renommés). Les données de la 1.0.0 sont converties : base en version 2 (`src/data/db.ts`), anciennes sauvegardes acceptées à l'import (`upgradeCompanionId`).
 
 ## 4. Où placer les assets dans le projet (fait à l'étape 10, sauf le logo maskable)
 

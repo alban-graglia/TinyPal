@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS } from '../../src/core/models';
 describe('réglages par défaut', () => {
   it('correspondent à la doc', () => {
     expect(DEFAULT_SETTINGS).toEqual({
-      companion: 'racoon',
+      companion: 'raccoon',
       soundOn: true,
       volume: 0.3,
       hapticsOn: true,

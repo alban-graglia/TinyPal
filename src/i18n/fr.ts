@@ -44,7 +44,7 @@ export const fr = {
 
   companions: {
     name: {
-      racoon: 'Raton',
+      raccoon: 'Raton',
       otter: 'Loutre',
       'red-panda': 'Panda roux',
     } satisfies Record<CompanionId, string>,

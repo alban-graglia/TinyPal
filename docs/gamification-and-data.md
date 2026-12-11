@@ -122,7 +122,7 @@ Les dates sont stockées en texte ISO (`2026-12-10T16:35:00.000Z`) et une valeur
 ### Settings (réglages)
 | Champ | Défaut |
 |---|---|
-| `companion` | `racoon` (`racoon`, `otter`, `red-panda`) |
+| `companion` | `raccoon` (`raccoon`, `otter`, `red-panda`) |
 | `soundOn` | `true` |
 | `volume` | `0.3` (30 %, sur une échelle de 0 à 1) |
 | `hapticsOn` | `true` |
