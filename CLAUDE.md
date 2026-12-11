@@ -35,7 +35,7 @@ Application du quotidien pensée dès le départ pour les personnes avec un TDAH
 - Sons : **Web Audio API**. Haptique : **Vibration API** (Android Chrome)
 - Animations : CSS + canvas léger (confettis, étincelles), pas de grosse librairie
 - Tests : **Vitest** (surtout le moteur de gamification)
-- Hébergement visé : Cloudflare Pages ou GitHub Pages
+- Hébergement : **GitHub Pages** (voir « Publication et versions »)
 - Sauvegarde : export / import **JSON**, sans serveur ni compte
 - **Capacitor possible plus tard** pour de vraies notifications locales : garder le code compatible, ne rien installer maintenant
 
@@ -112,7 +112,17 @@ Pas encore fournis : sons, `components.png`, écrans 05, 07, 08 (spécifiés par
 
 `logo-maskable-512.png` a été fabriqué à l'étape 19 à partir de `docs/reference/logo-maskable.svg` (logo à 72 % sur fond `bg.main`), converti une seule fois avec `bunx @resvg/resvg-js-cli --fit-width 512` (outil non ajouté au projet). Si le logo change, refaire la même conversion.
 
-## Périmètre de la V0
+## Publication et versions
+
+- Dépôt public : `github.com/alban-graglia/TinyPal`. Appli en ligne : **https://alban-graglia.github.io/TinyPal/**
+- Chaque **push** sur `main` relance `.github/workflows/deploy.yml` : tests, vérification, build, puis mise en ligne. Si un test échoue, rien n'est mis en ligne.
+- L'adresse de l'appli en ligne est `/TinyPal/` (réglée dans `vite.config.ts`, pour le build et la prévisualisation). En développement, elle reste `/`.
+- **Je fais les commits, jamais les push** : c'est l'utilisateur qui publie, avec GitHub Desktop (« Push origin »).
+- Les commits de ce dépôt sont signés avec l'adresse noreply GitHub (réglée dans la config locale du dépôt). Ne jamais y remettre d'adresse e-mail personnelle.
+- **Nouvelle version** : augmenter `version` dans `package.json` (affichée dans Réglages → À propos), ajouter une section en haut de `PATCHNOTES.md` (écrite pour les utilisateurs : « Nouveau », « Amélioré », « Corrigé », en français simple), puis poser un tag `vX.Y.Z` annoté.
+- Versions : 1.0.0 = première version publique (2026-12-10).
+
+## Périmètre de la V0 (livrée en 1.0.0)
 
 À faire : écrans de `docs/screens.md`, XP + niveaux, coup critique, compteur du jour, vide-cerveau, tiroir, tirage au sort selon l'énergie, choix du compagnon, réglages, export / import, PWA installable hors-ligne.
 
