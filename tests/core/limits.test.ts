@@ -3,8 +3,23 @@ import {
   cleanBrainDumpText,
   cleanQuestTitle,
   cleanStepText,
+  questTitleFromIdea,
   textLength,
 } from '../../src/core/rules';
+
+describe('titre proposé depuis une idée', () => {
+  it('les sauts de ligne deviennent des espaces (le titre tient sur une ligne)', () => {
+    expect(questTitleFromIdea('Ranger le bureau\nvider la tasse\r\n\n  trier les papiers ')).toBe(
+      'Ranger le bureau vider la tasse trier les papiers',
+    );
+  });
+
+  it('coupé à 80 caractères, emoji comptés pour 1, sans espace final', () => {
+    const title = questTitleFromIdea(`${'😀'.repeat(79)}\nsuite`);
+    expect(title).toBe('😀'.repeat(79));
+    expect(textLength(questTitleFromIdea('a '.repeat(100)))).toBeLessThanOrEqual(80);
+  });
+});
 
 describe('titre de quête', () => {
   it('retire les espaces autour', () => {

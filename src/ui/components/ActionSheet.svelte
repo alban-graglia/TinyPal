@@ -97,6 +97,8 @@
     line-height: var(--line-height-title);
     margin-bottom: var(--space-2);
     overflow-wrap: anywhere;
+    /* Une idée du vide-cerveau garde ses sauts de ligne. */
+    white-space: pre-line;
   }
 
   .close {

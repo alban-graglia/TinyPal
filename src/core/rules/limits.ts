@@ -31,3 +31,13 @@ export const cleanStepText = (text: string) => cleanText(text, STEP_TEXT_MAX);
 
 /** Idée du vide-cerveau : de 1 à 500 caractères, espaces autour retirés. */
 export const cleanBrainDumpText = (text: string) => cleanText(text, BRAINDUMP_TEXT_MAX);
+
+/**
+ * Titre proposé quand une idée du vide-cerveau devient une quête.
+ * Le titre tient sur une ligne : les sauts de ligne (et les espaces en trop) deviennent un seul espace,
+ * puis le texte est coupé à la longueur maximale d'un titre.
+ */
+export function questTitleFromIdea(text: string): string {
+  const oneLine = text.replace(/\s+/g, ' ').trim();
+  return [...oneLine].slice(0, QUEST_TITLE_MAX).join('').trimEnd();
+}

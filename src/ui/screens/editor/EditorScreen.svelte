@@ -5,7 +5,7 @@
   import { store } from '../../../app/store.svelte';
   import { showToast } from '../../../app/toast.svelte';
   import type { DurationMin, Energy } from '../../../core/models';
-  import { MAX_STEPS, QUEST_TITLE_MAX, STEP_TEXT_MAX } from '../../../core/rules';
+  import { MAX_STEPS, QUEST_TITLE_MAX, STEP_TEXT_MAX, questTitleFromIdea } from '../../../core/rules';
   import { t } from '../../../i18n';
   import Button from '../../components/Button.svelte';
   import Card from '../../components/Card.svelte';
@@ -66,7 +66,7 @@
     if (showTip) void store.updateSettings({ stepsTipSeen: true });
     if (ideaId) {
       store.repos.brainDumps.get(ideaId).then((idea) => {
-        if (idea && title === '') title = [...idea.text].slice(0, QUEST_TITLE_MAX).join('');
+        if (idea && title === '') title = questTitleFromIdea(idea.text);
       });
     }
     // Ne jamais perdre ce qui a été tapé sans demander.

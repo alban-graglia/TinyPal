@@ -25,6 +25,7 @@ export {
   cleanQuestTitle,
   cleanStepText,
   cleanBrainDumpText,
+  questTitleFromIdea,
 } from './limits';
 export type { BackupRefusal, ValidatedBackup } from './backup';
 export { createBackup, validateBackup } from './backup';

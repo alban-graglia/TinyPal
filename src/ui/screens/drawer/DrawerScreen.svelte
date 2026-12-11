@@ -345,6 +345,7 @@
 
   /* Une idée longue est coupée à trois lignes dans la liste (le texte entier reste dans la feuille). */
   .item-title.idea {
+    white-space: pre-line; /* les sauts de ligne tapés dans le vide-cerveau restent visibles */
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 3;
