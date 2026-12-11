@@ -18,5 +18,3 @@ bun run check    # vérification des types
 bun run build    # version finale dans dist/
 bun run preview  # essayer la version finale (hors-ligne compris)
 ```
-
-Chaque envoi sur `main` met l'appli en ligne sur GitHub Pages (`.github/workflows/deploy.yml`), après les tests.
