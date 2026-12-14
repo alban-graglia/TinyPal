@@ -12,7 +12,8 @@ const { freshDb } = await import('../data/helpers');
 
 function newStore() {
   const { db } = freshDb();
-  return new AppStore(db);
+  // Hasard fixé sans coup critique : les XP attendues sont toujours les mêmes.
+  return new AppStore(db, () => 0.5);
 }
 
 describe('état de l’appli', () => {
