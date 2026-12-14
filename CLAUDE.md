@@ -119,7 +119,7 @@ Pas encore fournis : sons, `components.png`, écrans 05, 07, 08 (spécifiés par
 - L'adresse de l'appli en ligne est `/TinyPal/` (réglée dans `vite.config.ts`, pour le build et la prévisualisation). En développement, elle reste `/`.
 - **Je fais les commits, jamais les push** : c'est l'utilisateur qui publie, avec GitHub Desktop (« Push origin »).
 - Les commits de ce dépôt sont signés avec l'adresse noreply GitHub (réglée dans la config locale du dépôt). Ne jamais y remettre d'adresse e-mail personnelle.
-- **Nouvelle version** : augmenter `version` dans `package.json` (affichée dans Réglages → À propos), ajouter une section en haut de `PATCHNOTES.md` (écrite pour les utilisateurs : « Nouveau », « Amélioré », « Corrigé », en français simple), puis poser un tag `vX.Y.Z` annoté.
+- **Nouvelle version** : augmenter `version` dans `package.json` (affichée dans Réglages → À propos), ajouter une section en haut de `PATCHNOTES.md` (« Nouveau », « Amélioré », « Corrigé », en français clair ; **ton neutre et professionnel, sans tutoiement ni adresse au lecteur** : on présente simplement les modifications. Exception à la règle du tutoiement, qui vaut pour les textes de l’appli), puis poser un tag `vX.Y.Z` annoté.
 - Versions : 1.0.0 = première version publique (2026-12-10). 1.0.1 = corrections et petits conforts (2026-12-14).
 
 ## Périmètre de la V0 (livrée en 1.0.0)

@@ -1,24 +1,24 @@
 # Notes de version
 
-## 1.0.1 : petites retouches (14 décembre 2026)
+## 1.0.1 : corrections et améliorations (14 décembre 2026)
 
-Une mise à jour pleine de petits conforts, pour que TinyPal soit encore plus doux à utiliser.
+Version de maintenance : corrections de bugs et améliorations de confort.
 
 ### Nouveau
-- **Range tes micro-étapes dans l'ordre que tu veux** : touche la poignée ⠿ à gauche d'une étape et fais-la glisser. Ça marche en créant une quête comme en la modifiant. Les étapes déjà faites restent en haut.
+- **Réorganisation des micro-étapes par glisser-déposer**, dans l'éditeur de quête (création et modification), via la poignée ⠿ située à gauche de chaque étape. Les étapes déjà réalisées restent fixes en tête de liste.
 
 ### Amélioré
-- Les compagnons ont été **retouchés** : Raton, Loutre et Panda roux ont un petit coup de neuf.
-- En écrivant une quête, tu retrouves **ton clavier habituel** : plus de barre avec une clé, une carte bancaire et une adresse au-dessus, et une majuscule automatique en début de phrase.
-- Un titre ou une étape un peu long s'affiche maintenant **en entier**, sur plusieurs lignes.
+- **Compagnons** : dessins du Raton, de la Loutre et du Panda roux retouchés.
+- **Saisie des quêtes** : le clavier standard du téléphone est désormais utilisé pour le titre et les micro-étapes, sans la barre de remplissage automatique de Chrome (mots de passe, cartes bancaires, adresses). Majuscule automatique en début de saisie.
+- **Textes longs** : les titres et micro-étapes longs s'affichent en entier, sur plusieurs lignes.
 
 ### Corrigé
-- Les **retours à la ligne** de tes idées s'affichent maintenant dans le tiroir.
-- Quand une idée écrite sur plusieurs lignes devient une quête, son titre est remis sur une seule ligne.
-- Ce que tu écris dans le vide-cerveau **n'est plus perdu** si tu passes par les réglages, ou par un autre écran, avant de le noter.
+- Les retours à la ligne des idées du vide-cerveau n'étaient pas affichés dans le tiroir.
+- La transformation d'une idée sur plusieurs lignes en quête produisait un titre contenant des retours à la ligne ; le titre est désormais ramené sur une seule ligne.
+- Le texte en cours de saisie dans le vide-cerveau était perdu lors d'un passage par un autre écran (réglages notamment) ; il est désormais conservé jusqu'à ce que l'idée soit notée.
 
-### Bon à savoir
-- Rien à faire de ton côté : la mise à jour arrive toute seule, et tu gardes ton compagnon, tes quêtes et ton XP.
+### Mise à jour
+- Installation automatique au lancement suivant de l'application. Compagnon, quêtes, idées, XP et réglages sont conservés.
 
 ## 1.0.0 : première version publique (10 décembre 2026)
 
