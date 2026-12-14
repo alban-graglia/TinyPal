@@ -326,7 +326,7 @@
           maxlength={QUEST_TITLE_MAX}
           placeholder={t.questEditor.titlePlaceholder}
           enterkeyhint="go"
-          autocomplete="off"
+          autocapitalize="sentences"
         />
       </label>
 
@@ -382,7 +382,7 @@
                   maxlength={STEP_TEXT_MAX}
                   placeholder={t.questEditor.stepPlaceholder(i + 1)}
                   aria-label={t.questEditor.stepPlaceholder(i + 1)}
-                  autocomplete="off"
+                  autocapitalize="sentences"
                 />
                 <button
                   type="button"
