@@ -13,6 +13,8 @@ export {
   applyStepValidation,
   finishQuestWithoutSteps,
 } from './questStatus';
+export type { OrderableStep } from './stepOrder';
+export { doneStepsFirst, firstMovableIndex, moveStep } from './stepOrder';
 export type { DrawResult } from './draw';
 export { energyFits, drawCandidates, drawQuest } from './draw';
 export type { TextRefusal } from './limits';

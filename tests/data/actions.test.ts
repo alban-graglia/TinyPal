@@ -192,6 +192,23 @@ describe('modifier une quête', () => {
     ]);
   });
 
+  it('enregistre le nouvel ordre des étapes, chacune garde son état', async () => {
+    const { actions } = setup();
+    const { quest } = unwrap(await actions.createQuest({ title: 'Q', steps: ['A', 'B', 'C'] }, true));
+    const [a, b, c] = quest.steps as [Step, Step, Step];
+    unwrap(await actions.validateStep(quest.id, a.id));
+    const updated = unwrap(
+      await actions.updateQuest(quest.id, {
+        steps: [{ id: a.id, text: 'A' }, { id: c.id, text: 'C' }, { id: b.id, text: 'B' }],
+      }),
+    );
+    expect(updated.steps.map((s) => [s.id, s.doneAt !== null])).toEqual([
+      [a.id, true],
+      [c.id, false],
+      [b.id, false],
+    ]);
+  });
+
   it('supprimer une étape faite ne retire jamais d’XP', async () => {
     const { actions, repos } = setup();
     const { quest } = unwrap(await actions.createQuest({ title: 'Q', steps: ['A', 'B'] }, true));

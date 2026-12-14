@@ -130,6 +130,7 @@ export const fr = {
     stepsLabel: 'Micro-étapes',
     addStep: '+ Ajouter une micro-étape',
     removeStep: 'Retirer cette micro-étape',
+    moveStep: 'Déplacer cette micro-étape (glisser, ou flèches haut et bas)',
     stepsTip: 'Des étapes toutes petites, c’est le secret.',
     fromIdeaTitle: 'Transformer en quête',
     storedInReserve: 'Rangée en réserve',
