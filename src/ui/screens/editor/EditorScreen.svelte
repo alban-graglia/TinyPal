@@ -20,6 +20,7 @@
   import ConfirmDialog from '../../components/ConfirmDialog.svelte';
   import DurationPicker from '../../components/DurationPicker.svelte';
   import EnergyPicker from '../../components/EnergyPicker.svelte';
+  import SingleLineField from '../../components/SingleLineField.svelte';
   import ScreenLayout from '../ScreenLayout.svelte';
 
   // Idée du vide-cerveau à transformer (titre prérempli), si on vient de là.
@@ -58,7 +59,7 @@
   let saved = false;
   let headerBubble = $state<string | null>(t.questEditor.bubble);
 
-  let titleInput = $state<HTMLInputElement>();
+  let titleInput = $state<HTMLTextAreaElement>();
   let leaveDialogOpen = $state(false);
   let pendingLeave: (() => void) | null = null;
 
@@ -95,7 +96,7 @@
     steps.push({ key, text: '', done: false });
     // Le nouveau champ reçoit le curseur.
     await Promise.resolve();
-    document.querySelector<HTMLInputElement>(`[data-step-key="${key}"]`)?.focus();
+    document.querySelector<HTMLTextAreaElement>(`[data-step-key="${key}"]`)?.focus();
   }
 
   function removeStep(key: number) {
@@ -319,10 +320,9 @@
 
       <label class="field">
         <span class="label">{t.questEditor.titleLabel}</span>
-        <input
-          bind:this={titleInput}
+        <SingleLineField
+          bind:element={titleInput}
           bind:value={title}
-          type="text"
           maxlength={QUEST_TITLE_MAX}
           placeholder={t.questEditor.titlePlaceholder}
           enterkeyhint="go"
@@ -375,10 +375,9 @@
                   <!-- Garde l'alignement avec les étapes faites (✓). -->
                   <span class="handle-space"></span>
                 {/if}
-                <input
+                <SingleLineField
                   data-step-key={step.key}
                   bind:value={step.text}
-                  type="text"
                   maxlength={STEP_TEXT_MAX}
                   placeholder={t.questEditor.stepPlaceholder(i + 1)}
                   aria-label={t.questEditor.stepPlaceholder(i + 1)}
@@ -445,25 +444,6 @@
     font-size: var(--font-size-caption);
   }
 
-  input {
-    min-height: var(--touch-min);
-    width: 100%;
-    padding: 0 var(--space-3);
-    background: var(--color-button-secondary-bg);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-button);
-    font-size: var(--font-size-body);
-  }
-
-  input::placeholder {
-    color: var(--color-text-sub);
-  }
-
-  input:focus-visible {
-    outline: 2px solid var(--color-accent-main);
-    outline-offset: 0;
-  }
-
   .options {
     display: flex;
     flex-direction: column;
@@ -497,7 +477,12 @@
     z-index: 1;
   }
 
-  .step-row.lifted input {
+  .step-row :global(textarea) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-row.lifted :global(textarea) {
     border-color: var(--color-accent-main);
   }
 
