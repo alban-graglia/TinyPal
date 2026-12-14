@@ -22,42 +22,39 @@ Version de maintenance : corrections de bugs et améliorations de confort.
 
 ## 1.0.0 : première version publique (10 décembre 2026)
 
-Bienvenue sur TinyPal ! Une appli du quotidien pensée pour les cerveaux TDAH : une seule chose à la fois, des toutes petites étapes, et des récompenses sans culpabilité.
+Première version publique de TinyPal, application du quotidien conçue pour les personnes avec un TDAH : une seule chose à la fois, des étapes très courtes et des récompenses sans culpabilité.
 
 ### Une quête à la fois
-- L'accueil n'affiche qu'**une seule quête** et sa prochaine **micro-étape**. Pas de mur de tâches.
-- Crée une quête en quelques secondes : un titre suffit. Tu peux ajouter l'énergie qu'elle demande, une durée estimée et jusqu'à 10 micro-étapes.
-- Tu ne sais pas par quoi commencer ? **Pioche une quête** selon ton niveau d'énergie du moment : batterie faible, mode normal ou grosse patate.
-- Une quête ne te parle pas aujourd'hui ? Mets-la de côté, sans aucun reproche.
+- L'accueil affiche **une seule quête** et sa prochaine **micro-étape**, sans liste de tâches.
+- Création d'une quête en quelques secondes : seul le titre est obligatoire. Options : énergie demandée, durée estimée et jusqu'à 10 micro-étapes.
+- **Tirage d'une quête** selon le niveau d'énergie du moment : batterie faible, mode normal ou grosse patate.
+- Possibilité de mettre une quête de côté, sans pénalité.
 
-### Des récompenses à chaque pas
+### Récompenses
 - **+25 XP** par micro-étape, **+100 XP** par quête terminée.
-- **Coup critique de focus** : de temps en temps, une étape rapporte le double.
-- Les niveaux montent, et ne redescendent jamais.
-- Chaque validation donne un petit son, une vibration et des étincelles, ou des confettis quand une quête est terminée.
+- **Coup critique de focus** : de temps en temps, une étape rapporte le double d'XP.
+- Niveaux calculés depuis l'XP : ils ne redescendent jamais.
+- Chaque validation déclenche un son, une vibration et des étincelles, ou des confettis à la fin d'une quête.
 
-### Le vide-cerveau
-- Une idée te traverse la tête ? Un tap, tu l'écris, c'est noté. Tu y reviendras plus tard.
-- Une idée peut devenir une quête en un geste, depuis le tiroir.
+### Vide-cerveau
+- Capture d'une idée en un tap, dans un champ unique, pour la traiter plus tard.
+- Transformation d'une idée en quête depuis le tiroir.
 
-### Le tiroir
-- Retrouve tes quêtes en réserve ou mises de côté, et tes idées notées.
-- « **Ce que tu as accompli** » : toutes les quêtes que tu as terminées.
-- Archive ce dont tu n'as plus besoin, avec un bouton « Annuler » si tu changes d'avis.
+### Tiroir
+- Quêtes en réserve ou mises de côté, et idées notées.
+- Section « **Ce que tu as accompli** » : historique des quêtes terminées.
+- Archivage des éléments inutiles, avec un bouton « Annuler ».
 
-### Ton compagnon
-- Choisis ton compagnon : **Raton**, **Loutre** ou **Panda roux**. Il réagit à ce que tu fais.
-- Tu peux en changer quand tu veux, sans rien perdre.
+### Compagnon
+- Trois compagnons au choix : **Raton**, **Loutre** ou **Panda roux**, qui réagissent aux actions.
+- Changement de compagnon possible à tout moment, sans perte de données.
 
 ### Réglages
-- Sons (avec le volume), vibrations, animations réduites.
-- **Sauvegarde** : exporte toutes tes données dans un fichier, et réimporte-les sur un autre téléphone.
+- Sons (avec réglage du volume), vibrations, animations réduites.
+- **Sauvegarde** : export de toutes les données dans un fichier, et import sur un autre téléphone.
 
-### Bon à savoir
-- **Aucun compte, aucune pub** : tes données restent uniquement dans ton téléphone. Pense à faire une sauvegarde de temps en temps.
-- L'appli marche **sans internet**, une fois ouverte une première fois.
-- **Pour l'installer** sur Android : ouvre le lien dans Chrome, puis menu ⋮ → « Installer l'application ».
-- Les mises à jour arrivent toutes seules, au lancement suivant.
-
-### Pistes pour la suite
-Rien n'est promis, mais voici des idées dans les cartons : un minuteur, des combos de session, un thème clair et un thème « très calme », un QG pour ton compagnon, et des rappels.
+### Informations
+- **Aucun compte, aucune publicité** : les données restent uniquement sur le téléphone. Une sauvegarde régulière est recommandée.
+- Fonctionne **hors-ligne** après une première ouverture.
+- **Installation sur Android** : ouvrir le lien dans Chrome, puis menu ⋮ → « Installer l'application ».
+- Mises à jour automatiques au lancement suivant.
