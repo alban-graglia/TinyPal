@@ -1,5 +1,25 @@
 # Notes de version
 
+## 1.0.1 : petites retouches (14 décembre 2026)
+
+Une mise à jour pleine de petits conforts, pour que TinyPal soit encore plus doux à utiliser.
+
+### Nouveau
+- **Range tes micro-étapes dans l'ordre que tu veux** : touche la poignée ⠿ à gauche d'une étape et fais-la glisser. Ça marche en créant une quête comme en la modifiant. Les étapes déjà faites restent en haut.
+
+### Amélioré
+- Les compagnons ont été **retouchés** : Raton, Loutre et Panda roux ont un petit coup de neuf.
+- En écrivant une quête, tu retrouves **ton clavier habituel** : plus de barre avec une clé, une carte bancaire et une adresse au-dessus, et une majuscule automatique en début de phrase.
+- Un titre ou une étape un peu long s'affiche maintenant **en entier**, sur plusieurs lignes.
+
+### Corrigé
+- Les **retours à la ligne** de tes idées s'affichent maintenant dans le tiroir.
+- Quand une idée écrite sur plusieurs lignes devient une quête, son titre est remis sur une seule ligne.
+- Ce que tu écris dans le vide-cerveau **n'est plus perdu** si tu passes par les réglages, ou par un autre écran, avant de le noter.
+
+### Bon à savoir
+- Rien à faire de ton côté : la mise à jour arrive toute seule, et tu gardes ton compagnon, tes quêtes et ton XP.
+
 ## 1.0.0 : première version publique (10 décembre 2026)
 
 Bienvenue sur TinyPal ! Une appli du quotidien pensée pour les cerveaux TDAH : une seule chose à la fois, des toutes petites étapes, et des récompenses sans culpabilité.
