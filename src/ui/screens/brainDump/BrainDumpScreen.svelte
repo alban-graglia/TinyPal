@@ -3,6 +3,8 @@
   import { onDestroy, onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import { goBack } from '../../../app/navigation.svelte';
+  // Le texte tapé est gardé hors de l'écran (app/drafts) : il survit à un aller-retour dans les réglages.
+  import { drafts } from '../../../app/drafts.svelte';
   import { focusOrigin } from '../../../app/feedback';
   import { feedback } from '../../../app/rewards';
   import { store } from '../../../app/store.svelte';
@@ -15,7 +17,6 @@
   /** Durée de l'état « C'est noté ! » avant de revenir au champ vide. */
   const CAPTURED_MS = 1200;
 
-  let text = $state('');
   let busy = $state(false);
   /** État « capturé » : null, ou l'XP gagnée par la dernière capture (0 au-delà du plafond du jour). */
   let captured = $state<{ xpGained: number } | null>(null);
@@ -23,10 +24,17 @@
   let field = $state<HTMLTextAreaElement>();
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  const canSave = $derived(text.trim().length > 0 && !busy);
+  const canSave = $derived(drafts.brainDump.trim().length > 0 && !busy);
 
   // Clavier ouvert automatiquement, curseur dans le champ.
-  onMount(() => field?.focus());
+  onMount(() => focusAtEnd());
+
+  /** Curseur à la fin du texte (on reprend là où on s'était arrêté). */
+  function focusAtEnd() {
+    if (!field) return;
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
+  }
   onDestroy(() => clearTimeout(timer));
 
   async function save() {
@@ -34,10 +42,10 @@
     const origin = focusOrigin();
     busy = true;
     try {
-      const result = await store.captureIdea(text);
+      const result = await store.captureIdea(drafts.brainDump);
       if (!result.ok) return;
       feedback.celebrate(['capture'], origin);
-      text = '';
+      drafts.brainDump = '';
       captured = { xpGained: result.value.xpGained };
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -81,7 +89,7 @@
       {:else}
         <textarea
           bind:this={field}
-          bind:value={text}
+          bind:value={drafts.brainDump}
           rows="4"
           maxlength={BRAINDUMP_TEXT_MAX}
           placeholder={t.brainDump.placeholder}
