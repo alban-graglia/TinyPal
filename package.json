@@ -1,5 +1,6 @@
 {
   "name": "tinypal",
+  "license": "MIT",
   "private": true,
   "version": "1.0.1",
   "type": "module",
